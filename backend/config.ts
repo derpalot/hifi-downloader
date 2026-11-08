@@ -1,5 +1,6 @@
+import * as path from "path";
+
 export const config = {
-  tidalAPI: {
-      baseUrl: "http://localhost:8000",
-  },
+    tidalAPI: "http://localhost:8000", 
+    downloadDir: path.resolve("downloads"),
 };
