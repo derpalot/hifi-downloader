@@ -21,6 +21,11 @@ export interface AlbumSummary {
     title: string;
 }
 
+export interface TrackResult {
+    trackPath: string;
+    lyricsPath: string | null;
+}
+
 export interface Album extends AlbumSummary {
     numberOfTracks: number;
     numberOfVolumes: number;

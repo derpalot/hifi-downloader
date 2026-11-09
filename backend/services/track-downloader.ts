@@ -1,11 +1,14 @@
 import axios from "axios";
+import path from "path";
 import { access, appendFile, mkdir, rename, rm } from "fs/promises";
-import { config } from "../config.js";
 import { parse } from "mpd-parser";
+import { config } from "../config.js";
 import { getTrackManifest } from "./tidal-api.js";
 import { addMetadata } from "./ffmpeg-metadata.js";
 import type { AudioTrack, Playlist, Segment } from "../types/playback.js";
+import type { TrackResult } from "../types/music.js";
 
+// this needs to be on startup not on track download
 async function checkDownloadDir() {
     try {
         await access(`${config.downloadDir}`);
@@ -29,8 +32,8 @@ async function fetchTrack(segments: Segment[], id: number): Promise<string> {
     }
 
     const media = segments.map((s) => s.resolvedUri);
-    const tmp = `${config.downloadDir}/${id}.part`
-    const dest = `${config.downloadDir}/${id}.mp4`
+    const tmp = path.join(config.downloadDir, `${id}.part`);
+    const dest = path.join(config.downloadDir, `${id}.mp4`);
 
     try {
         await downloadSeg(init.map.resolvedUri, tmp);
@@ -40,7 +43,7 @@ async function fetchTrack(segments: Segment[], id: number): Promise<string> {
         await rename(tmp, dest);
     } catch (err) {
         await rm(tmp, { force: true });
-        throw new Error(`Could not download track ${id}`);
+        throw new Error(`Could not download track ${id}`, { cause: err });
     }
     return dest
 }
@@ -63,8 +66,8 @@ function checkCodec(formats: string[]): void {
     }
 }
 
-export async function downloadTrack(id: number) {
-    checkDownloadDir();
+export async function downloadTrack(id: number): Promise<TrackResult> {
+    await checkDownloadDir();
     const manifest = await getTrackManifest(id);
     const attributes = manifest.attributes;
     checkCodec(attributes.formats);
@@ -75,5 +78,5 @@ export async function downloadTrack(id: number) {
     }
     const source = getTrackPlaylist(track.playlists);
     const dest = await fetchTrack(source.segments, id);
-    addMetadata(dest, id);
+    return await addMetadata(dest, id);
 }
