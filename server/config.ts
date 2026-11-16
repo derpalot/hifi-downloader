@@ -1,0 +1,9 @@
+import path from 'path';
+
+export const config = {
+    tidalAPI: process.env.TIDAL_API ?? 'http://localhost:8000', 
+    downloadDir: path.resolve(process.env.DOWNLOAD_DIR ?? path.join(import.meta.dirname, 'downloads')),
+    host: process.env.HOST ?? '127.0.0.1', 
+    port: Number(process.env.PORT ?? 3000),
+    timeout: 10000,
+} as const;

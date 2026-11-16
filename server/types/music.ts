@@ -1,36 +1,19 @@
-export interface Lyrics {
-    trackId: number;
-    subtitles: string;
-}
-
 export interface Artist {
     id: number; 
     name: string;
-}
-
-export interface Cover {
-    id: number;
-    name: string;
-    "1280": string;
-    "640": string;
-    "80": string;
+    picture: string;
 }
 
 export interface AlbumSummary {
     id: number;
     title: string;
-}
-
-export interface TrackResult {
-    trackPath: string;
-    lyricsPath: string | null;
+    cover: string;
 }
 
 export interface Album extends AlbumSummary {
     numberOfTracks: number;
     numberOfVolumes: number;
     releaseDate: string;
-    type: string;
     artist: Artist;
     artists: Artist[];
     items: AlbumItem[];
@@ -39,6 +22,19 @@ export interface Album extends AlbumSummary {
 export interface AlbumItem {
     item: Track;
     type: string;
+}
+
+export interface Lyrics {
+    trackId: number;
+    subtitles: string;
+}
+
+export interface Cover {
+    id: number;
+    name: string;
+    "1280": string;
+    "640": string;
+    "80": string;
 }
 
 export interface Track {
