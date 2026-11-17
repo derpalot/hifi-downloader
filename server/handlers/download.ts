@@ -1,0 +1,39 @@
+import http from 'http';
+import path from 'path';
+import { tmpdir } from 'os';
+import { pipeline } from 'stream';
+import { mkdtemp, rm } from 'fs/promises';
+import { downloadAlbum, downloadTrack, zipDownloads } from '../services/index.js';
+
+export type DownloadType = 'album' | 'track';
+
+const downloaders = {
+    track: downloadTrack,
+    album: downloadAlbum,
+}
+
+export async function handleDownload(res: http.ServerResponse, type: DownloadType, id: number): Promise<void> {
+    const tmp = await mkdtemp(path.join(tmpdir(), 'tidal-dl-')); 
+    const cleanup = () => void rm(tmp, { recursive: true, force: true }).catch(() => {});
+    res.once('close', cleanup);
+    try {
+        const files = await downloaders[type as DownloadType](id, tmp)
+        const zip = zipDownloads(files);
+        res.writeHead(200, {
+            'Content-Type': 'application/zip',
+            'Content-Disposition': 'attachment; filename="download.zip"',
+        });
+        pipeline(zip.outputStream, res, (err) => {
+            if (err) console.error('Download stream failed:', err);
+        });
+    } catch (err) {
+        console.error(err);
+        if (res.headersSent) {
+            res.destroy();
+        } else {
+            res.statusCode = 500;
+            res.setHeader('Content-Type', 'text/plain');
+            res.end('Invalid Download');
+        }
+    }
+}

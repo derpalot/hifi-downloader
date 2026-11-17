@@ -1,19 +1,17 @@
 import http from 'http';
-import path from 'path';
-import { tmpdir } from 'os';
 import { config } from './config.js';
-import { mkdtemp, rm } from 'fs/promises';
-import { downloadAlbum, downloadTrack, testConnection, zipDownloads } from './services/index.js';
+import { handleDownload, handleSearch } from './handlers/index.js';
+import { testConnection } from './services/index.js';
+import type { DownloadType, SearchType } from './handlers/index.js';
 
 const server = http.createServer(async (req, res) => {
-    const url = new URL(req.url ?? '/', 'http://localhost');
-    const pathname = url.pathname;
-    const trackMatch = pathname.match(/^\/download\/track\/(\d+)$/);
-    const albumMatch = pathname.match(/^\/download\/album\/(\d+)$/);
-    const tmp = await mkdtemp(path.join(tmpdir(), 'tidal-dl-')); 
-    console.log(`GET ${pathname}`);
 
-    if (pathname === '/') {
+    const url = new URL(req.url ?? '/', 'http://localhost');
+    const params = url.searchParams;
+    const pathname = url.pathname;
+    const match = pathname.match(/^\/download\/(track|album)\/(\d+)$/);
+
+    if (pathname === '/' && req.method === 'GET') {
         res.setHeader('Content-Type', 'text/plain');
         try {
             const conn = await testConnection();
@@ -23,37 +21,25 @@ const server = http.createServer(async (req, res) => {
             res.statusCode = 503;
             res.end(`Hifi Tidal API connection unreachable`);
         }
-    } else if (pathname === '/search') {
-        //TODO
-    } else if (trackMatch) {
-        const id = Number(trackMatch[1]);
-        const files = await downloadTrack(id, tmp);
-        const zip = zipDownloads(files);
-        res.statusCode = 200;
-        res.setHeader("Content-type", "application/zip");
-        res.setHeader("Content-Disposition", 'attachment; filename="download.zip"');
-        zip.outputStream.pipe(res);
-        zip.end();
-    } else if (albumMatch) {
-        const id = Number(albumMatch[1]);
-        const files = await downloadAlbum(id, tmp);
-        const zip = zipDownloads(files);
-        res.statusCode = 200;
-        res.setHeader("Content-type", "application/zip");
-        res.setHeader("Content-Disposition", 'attachment; filename="download.zip"');
-        zip.outputStream.pipe(res);
-        zip.end();
+    } else if (pathname === '/search' && req.method === 'GET') {
+        const search = params.get('q');
+        const type = params.get('type') as SearchType;
+        await handleSearch(res, search, type);
+    } else if (match && req.method === 'GET') {
+        const id = Number(match[2]);
+        const type = match[1] as DownloadType;
+        await handleDownload(res, type, id);
     } else {
         res.statusCode = 404;
         res.setHeader('Content-Type', 'text/plain');
         res.end('Page Not Found');
     }
-        res.on("close", () => {
-            rm(tmp, { recursive: true, force: true });
-        });
+    res.on('close', () => {
+        console.log(`${req.method} ${req.url} ${res.statusCode}`);
+    });
 });
 
-async function start() {
+function start() {
     server.listen(config.port, config.host, () => {
         console.log(`Server running at http://${config.host}:${config.port}/`);
     });

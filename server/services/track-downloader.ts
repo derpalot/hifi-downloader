@@ -21,7 +21,7 @@ async function downloadSeg(url: string): Promise<Buffer> {
 async function fetchTrack(segments: Segment[], dest: string): Promise<string> {
     const first = segments[0];
     if (!first) {
-        throw new Error(`No segments available found in MPD for track ${path.basename}`);
+        throw new Error(`No segments available found in MPD for file ${path.basename(dest)}`);
     }
     const urls = [first.map.resolvedUri, ...segments.map((s) => s.resolvedUri)];
     const file = await open(dest, 'w');
@@ -30,7 +30,7 @@ async function fetchTrack(segments: Segment[], dest: string): Promise<string> {
             await file.appendFile(await downloadSeg(url));
         }
     } catch (err) {
-        throw new Error(`Could not download track ${path.basename}`, { cause: err });
+        throw new Error(`Could not download file ${path.basename(dest)}`, { cause: err });
     } finally {
         await file.close()
     }

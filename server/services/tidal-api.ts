@@ -24,7 +24,7 @@ async function tidalFetch<T>(path: string): Promise<T> {
 
 // ----- Getters -----
 
-export async function testConnection(): Promise<String> {
+export async function testConnection(): Promise<string> {
     await tidalFetch<Response>('/');
     return config.tidalAPI;
 }
@@ -71,16 +71,16 @@ export async function fetchLyrics(id: number): Promise<type.Lyrics | null> {
 // ----- Search Functions -----
 
 export async function searchTracks(query: string): Promise<type.SearchResponse<type.Track>> {
-    const res = await tidalFetch<type.SearchTrackResponse>(`/search/?s=${encodeURIComponent(query)}`);
+    const res = await tidalFetch<type.SearchTrackResponse>(`/search/?s=${encodeURIComponent(query)}&limit=${config.limit}`);
     return res.data;
 }
 
 export async function searchAlbums(query: string): Promise<type.SearchResponse<type.Album>> {
-    const res = await tidalFetch<type.SearchAlbumResponse>(`/search/?al=${encodeURIComponent(query)}`);
+    const res = await tidalFetch<type.SearchAlbumResponse>(`/search/?al=${encodeURIComponent(query)}&limit=${config.limit}`);
     return res.data.albums;
 }
 
 export async function searchArtists(query: string): Promise<type.SearchResponse<type.Artist>> {
-    const res = await tidalFetch<type.SearchArtistResponse>(`/search/?a=${encodeURIComponent(query)}`);
+    const res = await tidalFetch<type.SearchArtistResponse>(`/search/?a=${encodeURIComponent(query)}&limit=${config.limit}`);
     return res.data.artists;
 }
