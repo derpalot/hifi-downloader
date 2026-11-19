@@ -1,12 +1,12 @@
 import http from 'http';
 import { searchAlbums, searchArtists, searchTracks } from '../services/index.js';
 
-export type SearchType = 'album' | 'artist' | 'track';
+export type SearchType = 'ALBUM' | 'ARTIST' | 'TRACK';
 
 const searchers = {
-    track: searchTracks,
-    album: searchAlbums,
-    artist: searchArtists
+    TRACK: searchTracks,
+    ALBUM: searchAlbums,
+    ARTIST: searchArtists
 }
 
 export async function handleSearch(res: http.ServerResponse, query: string | null, type: SearchType): Promise<void>{

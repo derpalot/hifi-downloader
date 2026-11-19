@@ -9,7 +9,7 @@ const server = http.createServer(async (req, res) => {
     const url = new URL(req.url ?? '/', 'http://localhost');
     const params = url.searchParams;
     const pathname = url.pathname;
-    const match = pathname.match(/^\/download\/(track|album)\/(\d+)$/);
+    const match = pathname.match(/^\/download\/(TRACK|ALBUM)\/(\d+)$/);
 
     if (pathname === '/' && req.method === 'GET') {
         res.setHeader('Content-Type', 'text/plain');

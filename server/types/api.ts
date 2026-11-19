@@ -61,8 +61,8 @@ export type AlbumResponse = ApiResponse<Album>;
 
 // ----- Search -----
 
-export type SearchTrackResponse = ApiResponse<SearchResponse<Track>>;
-export type SearchAlbumResponse = ApiResponse<{ albums: SearchResponse<Album> }>;
-export type SearchArtistResponse = ApiResponse<{ artists: SearchResponse<Artist> }>;
+export type SearchTrackResponse = ApiResponse<SearchResponse<Track[]>>;
+export type SearchAlbumResponse = ApiResponse<{ albums: SearchResponse<Album[]> }>;
+export type SearchArtistResponse = ApiResponse<{ artists: SearchResponse<Artist[]> }>;
 
 

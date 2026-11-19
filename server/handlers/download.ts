@@ -7,11 +7,11 @@ import downloadAlbum from '../services/album-downloader.js';
 import downloadTrack from '../services/track-downloader.js';
 import zipDownloads from '../services/utils.js';
 
-export type DownloadType = 'album' | 'track';
+export type DownloadType = 'ALBUM' | 'TRACK';
 
 const downloaders = {
-    track: downloadTrack,
-    album: downloadAlbum,
+    TRACK: downloadTrack,
+    ALBUM: downloadAlbum,
 }
 
 export async function handleDownload(res: http.ServerResponse, type: DownloadType, id: number): Promise<void> {
