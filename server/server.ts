@@ -1,7 +1,7 @@
 import http from 'http';
-import { config } from './config.js';
-import { handleDownload, handleSearch } from './handlers/index.js';
+import config from './config.js';
 import { testConnection } from './services/index.js';
+import { handleDownload, handleSearch } from './handlers/index.js';
 import type { DownloadType, SearchType } from './handlers/index.js';
 
 const server = http.createServer(async (req, res) => {

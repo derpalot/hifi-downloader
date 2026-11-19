@@ -1,8 +1,8 @@
 import ffmpeg from 'ffmpeg';
 import path from 'path';
 import sanitize from 'sanitize-filename';
+import config from '../config.js';
 import { writeFile } from 'fs/promises';
-import { config } from '../config.js';
 import { fetchLyrics, fetchCoverArt, fetchTrackInfo } from './tidal-api.js';
 import type { Video } from 'ffmpeg';
 import type { Track, ZipEntry } from '../types/index.js';
@@ -60,7 +60,7 @@ function tagAudio(track: Video, info: Track): void {
         .addCommand('-c', 'copy');
 }
 
-export async function addMetadata(source: string, id: number, dir: string): Promise<ZipEntry[]> {
+async function addMetadata(source: string, id: number, dir: string): Promise<ZipEntry[]> {
     const res: ZipEntry[] = [];
     const track = await ffmpeg(source);
     const [info, coverFile] = await Promise.all([fetchInfo(id), downloadCover(id, dir)]);
@@ -86,3 +86,5 @@ export async function addMetadata(source: string, id: number, dir: string): Prom
 
     return res;
 }
+
+export default addMetadata;

@@ -1,9 +1,9 @@
 import path from 'path';
+import config from '../config.js';
 import { open } from 'fs/promises';
 import { parse } from 'mpd-parser';
-import { config } from '../config.js';
 import { fetchTrackManifest } from './tidal-api.js';
-import { addMetadata } from './ffmpeg-metadata.js';
+import addMetadata from './ffmpeg-metadata.js';
 import type { AudioTrack, Playlist, Segment, ZipEntry } from '../types/index.js';
 
 async function downloadSeg(url: string): Promise<Buffer> {
@@ -55,7 +55,7 @@ function checkCodec(formats: string[]): void {
     }
 }
 
-export async function downloadTrack(id: number, dir: string): Promise<ZipEntry[]> {
+async function downloadTrack(id: number, dir: string): Promise<ZipEntry[]> {
     const manifest = await fetchTrackManifest(id);
     const attributes = manifest.attributes;
     checkCodec(attributes.formats);
@@ -78,3 +78,5 @@ export async function downloadTrack(id: number, dir: string): Promise<ZipEntry[]
     const dest = await fetchTrack(source.segments, path.join(dir, `${id}.mp4`));
     return await addMetadata(dest, id, dir);
 }
+
+export default downloadTrack;

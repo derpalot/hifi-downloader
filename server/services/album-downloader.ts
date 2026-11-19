@@ -1,9 +1,9 @@
 import path from 'path';
-import { downloadTrack } from './track-downloader.js';
+import downloadTrack from './track-downloader.js';
 import { fetchAlbum } from './tidal-api.js';
 import type { ZipEntry } from '../types/index.js';
 
-export async function downloadAlbum(id: number, dir: string): Promise<ZipEntry[]> {
+async function downloadAlbum(id: number, dir: string): Promise<ZipEntry[]> {
     const album = await fetchAlbum(id);
     const albumFiles: ZipEntry[] = [];
     for (const { item: track } of album.items) {
@@ -22,3 +22,5 @@ export async function downloadAlbum(id: number, dir: string): Promise<ZipEntry[]
     }
     return albumFiles;
 }
+
+export default downloadAlbum;
