@@ -1,5 +1,7 @@
 import { Button, Window, WindowHeader } from 'react95';
-import ResultTable from './result-table';
+import AlbumResults from './album-results.js';
+import ArtistResults from './artist-results.js';
+import TrackResults from './track-results.js';
 import type { SearchResults } from '../types/api.js';
 
 type ResultWindowProps = {
@@ -22,7 +24,9 @@ function ResultWindow({query, results, onClose}: ResultWindowProps) {
                         <span>X</span>
                     </Button>
                 </WindowHeader> 
-                <ResultTable results={results}/>
+                { results.type === 'ALBUM' && <AlbumResults results={results}/> }
+                { results.type === 'ARTIST' && <ArtistResults results={results}/> }
+                { results.type === 'TRACK' && <TrackResults results={results}/> }
             </Window>
         </dialog>
     )
