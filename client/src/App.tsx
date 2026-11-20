@@ -8,7 +8,7 @@ import ms_sans_serif_bold from 'react95/dist/fonts/ms_sans_serif_bold.woff2';
 
 import ResultWindow from './components/result-window';
 import { search } from './services/api.js';
-import type { SearchType } from './types/api.js';
+import type { SearchKind, SearchResults } from './types/api.js';
 
 const GlobalStyles = createGlobalStyle`
     ${styleReset}
@@ -26,39 +26,40 @@ const GlobalStyles = createGlobalStyle`
     }
     body, input, select, textarea {
       font-family: 'ms_sans_serif';
+      background: #008080;
     }
 `;
 
-const options = [
-    { value: 'TRACK' as SearchType, label: 'Track' },
-    { value: 'ALBUM' as SearchType, label: 'Album' },
-    { value: 'ARTIST' as SearchType, label: 'Artist' },
+const options: { value: SearchKind; label: string }[] = [
+    { value: 'TRACK', label: 'Track' },
+    { value: 'ALBUM', label: 'Album' },
+    { value: 'ARTIST', label: 'Artist' },
 ];
 
 function App() {
-    const [type, setType] = useState<SearchType>('TRACK' as SearchType);
+    const [type, setType] = useState<SearchKind>('TRACK');
     const [query, setQuery] = useState('');
     const [submittedQuery, setSubmittedQuery] = useState('');
-    const [results, setResults] = useState<string[]>(null);
+    const [results, setResults] = useState<SearchResults | null>(null);
 
     const handleSearch = async (e) => {
         e.preventDefault();
         if (!query.trim()) return;
     
         try {
-            const searchResults = await search(query, type)
-            setResults(searchResults);
+            setResults(await search(query, type, 0));
             setSubmittedQuery(query);
         } catch (err) {
+            //return the error window
             console.log(err);
         } 
     };
     
     return (
-        <div className="p-4">
+        <div className="flex h-screen justify-center items-center">
             <GlobalStyles/>
             <ThemeProvider theme={original}>
-            <Window className="w-full h-screen p-10">
+            <Window className="w-16/17 h-[95vh]">
                 <WindowHeader active={true}>
                 <span>tidal-downloader.exe</span>
                 </WindowHeader>
@@ -82,7 +83,6 @@ function App() {
                 <ResultWindow
                     query={submittedQuery}
                     results={results}
-                    type={type}
                     onClose={() => setResults(null)}/>
             </Window>
             </ThemeProvider>

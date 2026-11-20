@@ -1,5 +1,5 @@
-export type SearchType = 'TRACK' | 'ALBUM' | 'ARTIST';
-export type DownloadType = 'TRACK' | 'ALBUM';
+export type SearchKind = 'TRACK' | 'ALBUM' | 'ARTIST'
+export type SearchResults = Track[] | Album[] | Artist[];
 
 export interface AlbumItem {
     item: Track;
@@ -7,6 +7,7 @@ export interface AlbumItem {
 }
 
 export interface Track {
+    kind: "TRACK";
     id: number;
     title: string;
     duration: number;
@@ -23,12 +24,14 @@ export interface Track {
 }
 
 export interface Artist {
+    kind: "ARTIST";
     id: number; 
     name: string;
     picture: string;
 }
 
 export interface Album {
+    kind: "ALBUM";
     id: number;
     title: string;
     cover: string;
