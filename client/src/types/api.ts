@@ -1,4 +1,5 @@
-export type SearchKind = 'TRACK' | 'ALBUM' | 'ARTIST'
+export type DownloadType = 'TRACK' | 'ALBUM';
+export type SearchKind = 'TRACK' | 'ALBUM' | 'ARTIST';
 export type SearchResults = Track[] | Album[] | Artist[];
 
 export interface AlbumItem {

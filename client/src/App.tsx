@@ -7,7 +7,7 @@ import ms_sans_serif from 'react95/dist/fonts/ms_sans_serif.woff2';
 import ms_sans_serif_bold from 'react95/dist/fonts/ms_sans_serif_bold.woff2';
 
 import ResultWindow from './components/result-window';
-import { search } from './services/api.js';
+import { search } from './services/search.js';
 import type { SearchKind, SearchResults } from './types/api.js';
 
 const GlobalStyles = createGlobalStyle`
@@ -37,8 +37,10 @@ const options: { value: SearchKind; label: string }[] = [
 ];
 
 function App() {
+    // need a state containing all the windows children() and keeps track of which one is active
     const [type, setType] = useState<SearchKind>('TRACK');
     const [query, setQuery] = useState('');
+    const [active, setActive] = useState(true);
     const [submittedQuery, setSubmittedQuery] = useState('');
     const [results, setResults] = useState<SearchResults | null>(null);
 
@@ -49,6 +51,7 @@ function App() {
         try {
             setResults(await search(query, type, 0));
             setSubmittedQuery(query);
+            setActive(false);
         } catch (err) {
             //return the error window
             console.log(err);
@@ -60,7 +63,7 @@ function App() {
             <GlobalStyles/>
             <ThemeProvider theme={original}>
             <Window className="w-16/17 h-[95vh]">
-                <WindowHeader active={true}>
+                <WindowHeader active={active}>
                 <span>tidal-downloader.exe</span>
                 </WindowHeader>
                 <form onSubmit={handleSearch} className="flex flex-col items-center justify-center gap-2 h-full">
@@ -83,7 +86,8 @@ function App() {
                 <ResultWindow
                     query={submittedQuery}
                     results={results}
-                    onClose={() => setResults(null)}/>
+                    kind={type}
+                    onClose={() => {setResults(null); setActive(true);}}/>
             </Window>
             </ThemeProvider>
         </div>
