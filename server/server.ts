@@ -11,6 +11,10 @@ const server = http.createServer(async (req, res) => {
     const pathname = url.pathname;
     const match = pathname.match(/^\/download\/(TRACK|ALBUM)\/(\d+)$/);
 
+    res.on('close', () => {
+        console.log(`${req.method} ${req.url} ${res.statusCode}`);
+    });
+
     if (pathname === '/' && req.method === 'GET') {
         res.setHeader('Content-Type', 'text/plain');
         try {
@@ -34,15 +38,8 @@ const server = http.createServer(async (req, res) => {
         res.setHeader('Content-Type', 'text/plain');
         res.end('Page Not Found');
     }
-    res.on('close', () => {
-        console.log(`${req.method} ${req.url} ${res.statusCode}`);
-    });
 });
 
-function start() {
-    server.listen(config.port, config.host, () => {
-        console.log(`Server running at http://${config.host}:${config.port}/`);
-    });
-}
-
-start();
+server.listen(config.port, config.host, () => {
+    console.log(`Server running at http://${config.host}:${config.port}/`);
+});

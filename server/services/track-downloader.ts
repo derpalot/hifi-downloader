@@ -73,10 +73,10 @@ async function downloadTrack(id: number, dir: string): Promise<ZipEntry[]> {
     if (!track) {
         throw new Error(`No audio track found in manifest for track ${id}`);
     }
-
+const fileName = path.basename(files[0], path.extname(files[0]));
     const source = getTrackPlaylist(track.playlists);
     const dest = await fetchTrack(source.segments, path.join(dir, `${id}.mp4`));
-    return await addMetadata(dest, id, dir);
+    return addMetadata(dest, id, dir);
 }
 
 export default downloadTrack;
