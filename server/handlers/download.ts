@@ -20,10 +20,11 @@ export async function handleDownload(res: http.ServerResponse, type: DownloadTyp
     res.once('close', cleanup);
     try {
         const files = await downloaders[type as DownloadType](id, tmp)
+        const fileName = files[0].split(path.sep)[0]
         const zip = zipDownloads(files);
         res.writeHead(200, {
             'Content-Type': 'application/zip',
-            'Content-Disposition': 'attachment; filename="download.zip"',
+            'Content-Disposition': `attachment; filename=${encodeURIComponent(fileName)}.zip`,
         });
         pipeline(zip.outputStream, res, (err) => {
             if (err) console.error('Download stream failed:', err);

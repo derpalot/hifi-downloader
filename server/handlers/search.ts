@@ -1,22 +1,25 @@
 import http from 'http';
 import { searchAlbums, searchArtists, searchTracks } from '../services/index.js';
 
-export type SearchType = 'ALBUM' | 'ARTIST' | 'TRACK';
-
 const searchers = {
     TRACK: searchTracks,
     ALBUM: searchAlbums,
     ARTIST: searchArtists
-}
+} as const;
+
+export type SearchType = keyof typeof searchers;
+
+const isSearchType = (t: string | null): t is SearchType =>
+    t !== null && Object.hasOwn(searchers, t);
 
 export async function handleSearch(res: http.ServerResponse, query: string | null, type: SearchType): Promise<void>{
     let results = JSON.stringify({ error: 'Missing or invalid "q" or "type" parameter' });
     let statusCode = 400;
-    if (query && Object.hasOwn(searchers, type)) {
+
+    if (query && isSearchType(type)) {
         statusCode = 200;
         results = JSON.stringify(await searchers[type](query));
     }
-    res.statusCode = statusCode;
     res.writeHead(statusCode, {'Content-Type': 'application/json'});
     res.end(results);
 }

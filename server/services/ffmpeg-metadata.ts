@@ -57,15 +57,14 @@ function tagAudio(track: Video, info: Track): void {
             disc:           `${info.volumeNumber}`,
             track:          `${info.trackNumber}`,
         })
-        .addCommand('-c', 'copy');
 }
 
 async function addMetadata(source: string, id: number, dir: string): Promise<ZipEntry[]> {
     const res: ZipEntry[] = [];
     const track = await ffmpeg(source);
-    const [info, coverFile] = await Promise.all([fetchInfo(id), downloadCover(id, dir)]);
+    const [info, coverFile, lyricsFile] = await Promise.all([
+            fetchInfo(id), downloadCover(id, dir), downloadLyrics(id, path.join(dir, `${id}.lrc`));]
     const title = sanitize(info.title);
-    const lyricsFile = await downloadLyrics(id, path.join(dir, `${id}.lrc`));
         
     remuxAudio(track); 
     tagAudio(track, info);
