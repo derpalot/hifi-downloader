@@ -63,7 +63,7 @@ async function addMetadata(source: string, id: number, dir: string): Promise<Zip
     const res: ZipEntry[] = [];
     const track = await ffmpeg(source);
     const [info, coverFile, lyricsFile] = await Promise.all([
-            fetchInfo(id), downloadCover(id, dir), downloadLyrics(id, path.join(dir, `${id}.lrc`));]
+            fetchInfo(id), downloadCover(id, dir), downloadLyrics(id, path.join(dir, `${id}.lrc`))]);
     const title = sanitize(info.title);
         
     remuxAudio(track); 
