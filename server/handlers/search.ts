@@ -16,7 +16,6 @@ export async function handleSearch(res: http.ServerResponse, query: string | nul
         statusCode = 200;
         results = JSON.stringify(await searchers[type](query));
     }
-    res.statusCode = statusCode;
     res.writeHead(statusCode, {'Content-Type': 'application/json'});
     res.end(results);
 }

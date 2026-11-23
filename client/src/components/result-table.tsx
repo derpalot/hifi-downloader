@@ -21,21 +21,6 @@ interface Props<T extends {id: number}> {
 }
 
 function ResultTable<T extends {id: number}>({results, columns, onSelect}: Props<T>) {
-    const nextKind: Record<SearchKind, SearchKind | null> = {
-        ARTIST: 'ALBUM',
-        ALBUM: 'TRACK',
-        TRACK: null,   // nothing to open
-    };
-    
-    const handleSelect = async (from: WindowEntry, item: { id: number; title?: string; name?: string }) => {
-        const next = nextKind[from.kind];
-        if (!next) {
-            // a track was clicked: start a download, show details, etc.
-            return;
-        }
-        // ...fetch children and open the new window with kind: next
-    };
-
     return (
         <ScrollView>
             <Table>

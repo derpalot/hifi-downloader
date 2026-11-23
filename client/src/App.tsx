@@ -6,8 +6,7 @@ import original from 'react95/dist/themes/original';
 import ms_sans_serif from 'react95/dist/fonts/ms_sans_serif.woff2';
 import ms_sans_serif_bold from 'react95/dist/fonts/ms_sans_serif_bold.woff2';
 
-import ErrorWindow from './components/error-window';
-import ResultWindow from './components/result-window';
+import SearchResult from './components/search-result';
 import { search } from './services/search.js';
 import type { SearchKind, SearchResults } from './types/api.js';
 
@@ -85,14 +84,14 @@ function App() {
                     </div>
                     <Button type='submit'>Search</Button>
                 </form>
-                <ErrorWindow 
-                    message={error}
-                    onClose={() => {setError(null);}}/>
-                <ResultWindow
-                    query={submittedQuery}
+                <SearchResult
+                    error={error}
                     results={results}
+                    query={submittedQuery}
                     kind={type}
-                    onClose={() => {setResults(null); setActive(true);}}/>
+                    onClick={() => {setError(null);}}
+                    onClose={() => {setResults(null); setActive(true);}}
+                />
             </Window>
             </ThemeProvider>
         </div>

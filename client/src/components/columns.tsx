@@ -1,5 +1,5 @@
-import { coverUrl, formatDuration } from '../services/utils.js';
 import download from '../assets/download.svg';
+import { coverUrl, formatDuration } from '../services/utils.js';
 import type { DownloadType, Artist, Album, Track } from '../types/api.js';
 import type { Column } from '../types/table.js';
 

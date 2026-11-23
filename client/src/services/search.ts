@@ -4,7 +4,7 @@ import type { SearchKind, SearchResults } from '../types/api.js';
 export const search = async (query: string, type: SearchKind, offset: number = 0): Promise<SearchResults> => {
     let res: Response;
     try {
-        res = await fetch(`/search?q=${encodeURIComponent(query)}&type=${type}&limit=5&offset=${offset}`);
+        res = await fetch(`/search?q=${encodeURIComponent(query)}&type=${type}&limit=${PAGE_SIZE}&offset=${offset}`);
     } catch {
         throw new Error('Could not reach the server.');
     }
