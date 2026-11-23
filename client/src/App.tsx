@@ -6,6 +6,7 @@ import original from 'react95/dist/themes/original';
 import ms_sans_serif from 'react95/dist/fonts/ms_sans_serif.woff2';
 import ms_sans_serif_bold from 'react95/dist/fonts/ms_sans_serif_bold.woff2';
 
+import ErrorWindow from './components/error-window';
 import ResultWindow from './components/result-window';
 import { search } from './services/search.js';
 import type { SearchKind, SearchResults } from './types/api.js';
@@ -31,8 +32,7 @@ const GlobalStyles = createGlobalStyle`
 `;
 
 const options: { value: SearchKind; label: string }[] = [
-    { value: 'TRACK', label: 'Track' },
-    { value: 'ALBUM', label: 'Album' },
+    { value: 'TRACK', label: 'Track' }, { value: 'ALBUM', label: 'Album' },
     { value: 'ARTIST', label: 'Artist' },
 ];
 
@@ -43,18 +43,20 @@ function App() {
     const [active, setActive] = useState(true);
     const [submittedQuery, setSubmittedQuery] = useState('');
     const [results, setResults] = useState<SearchResults | null>(null);
+    const [error, setError] = useState<string | null>(null);
 
     const handleSearch = async (e) => {
         e.preventDefault();
         if (!query.trim()) return;
     
         try {
+            setResults(null);
             setResults(await search(query, type, 0));
             setSubmittedQuery(query);
             setActive(false);
         } catch (err) {
             //return the error window
-            console.log(err);
+            setError(err.message);
         } 
     };
     
@@ -83,6 +85,9 @@ function App() {
                     </div>
                     <Button type='submit'>Search</Button>
                 </form>
+                <ErrorWindow 
+                    message={error}
+                    onClose={() => {setError(null);}}/>
                 <ResultWindow
                     query={submittedQuery}
                     results={results}
