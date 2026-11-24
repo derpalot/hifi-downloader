@@ -1,6 +1,6 @@
 import type { Artist, Album, Cover, Lyrics, Track} from "./music.js";
 
-// ----- Shared Interfaces -----
+// ----- Shared interfaces -----
 
 export interface ApiResponse<T> {
     version: string;

@@ -1,3 +1,12 @@
 TODO 
+- [X] teal background
+- [X] result table respective of result type
+- [X] error window
+- [X] download icon
+- [ ] loading
+- [ ] refactor result table to be generic 
 - [ ] cursors
-- [ ]
+- [ ] download progress bar with hourglass
+- [ ] load more proc search with offset 
+- [ ] pixelated image of artist/album/track
+- [ ] dial up noise on error window only probs

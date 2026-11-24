@@ -1,12 +1,23 @@
-export type SearchType = 'TRACK' | 'ALBUM' | 'ARTIST';
+import type { ReactNode } from 'react';
 export type DownloadType = 'TRACK' | 'ALBUM';
 
-export interface AlbumItem {
+export type SearchResults<T extends { id : number}> = {
+    header: Header<T>[];
+    data: T[];
+}
+
+export type Header<T> = {
+    key: keyof T & string;          
+    label: string;
+    render: (row: T) => ReactNode;
+}
+
+export type AlbumItem = {
     item: Track;
     type: string;
 }
 
-export interface Track {
+export type Track = {
     id: number;
     title: string;
     duration: number;
@@ -22,13 +33,13 @@ export interface Track {
     album: Album;
 }
 
-export interface Artist {
+export type Artist = {
     id: number; 
     name: string;
     picture: string;
 }
 
-export interface Album {
+export type Album = {
     id: number;
     title: string;
     cover: string;
