@@ -1,35 +1,49 @@
+import { useEffect, useState } from 'react';
 import ResultWindow from './result-window.js';
 import ErrorWindow from './error-window.js';
+import search from '../services/search.js';
 import type { SearchResults } from '../types/api.js';
+import type { SearchDataMap, SearchKind } from '../search/registry.js';
 
 type SearchResultsProps = {
-    error: string | null;
     query: string;
-    results: SearchResults | null;
+    type: SearchKind;
     onClose: () => void;
-    onClick: () => void;
 }
 
-function SearchResult({error, query, results, onClose, onClick}: SearchResultsProps) {
+function SearchResult({query, type, onClose}: SearchResultsProps) {
+    const [results, setResults] = useState<SearchResults<SearchDataMap[SearchKind]> | null>(null);
+    const [error, setError] = useState<Error | null>(null); 
 
-    if (!error && !results) {
-        return;
-    } else if (error) {
+    useEffect(() => {
+        search(query, type, 0)
+            .then(setResults)
+            .catch(err => setError(
+                err instanceof Error ? err : new Error('An unexpected error occurred.')
+            ));
+    }, [query, type]);
+
+    if (error) {
         return (
-            <ErrorWindow 
-                error={error}
-                onClick={onClick}
-            />
-        )
-    } else if (results) {
-        return (
-            <ResultWindow
-                query={query}
-                results={results}
-                onClose={onClose}
+            <ErrorWindow
+                error={error.message}
+                onClick={onClose}
             />
         )
     }
+
+    if (!results) {
+        return <div>Loading...</div>;
+    }
+
+    return (
+        <ResultWindow
+            query={query}
+            header={results.header}
+            data={results.data}
+            onClose={onClose}
+        />
+    );
 }
 
 export default SearchResult;
