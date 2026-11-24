@@ -48,17 +48,9 @@ function getTrackPlaylist(playlists: Playlist[]): Playlist {
     return source;
 }
 
-function checkCodec(formats: string[]): void {
-    const availCodec = formats.filter((f) => f.toLowerCase().includes('flac'));
-    if (availCodec.length === 0) {
-        throw new Error('No flac codec available for track');
-    }
-}
-
 async function downloadTrack(id: number, dir: string): Promise<ZipEntry[]> {
     const manifest = await fetchTrackManifest(id);
     const attributes = manifest.attributes;
-    checkCodec(attributes.formats);
 
     const res = await fetch(attributes.uri, {
         signal: AbortSignal.timeout(config.timeout)

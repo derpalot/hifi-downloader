@@ -51,7 +51,7 @@ function tagAudio(track: Video, info: Track): void {
         .setMetadata({
             title:          `${info.title}`,
             album:          `${info.album.title}`,
-            year:           `${release}`,
+            date:           `${release}`,
             artist:         `${artists}`,
             album_artist:   `${info.artist.name}`,
             disc:           `${info.volumeNumber}`,
