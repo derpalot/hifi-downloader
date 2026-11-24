@@ -1,29 +1,30 @@
-import { Button, Window, WindowHeader } from 'react95';
-import ResultTable from './result-table';
-import type { SearchType } from '../types/api.js';
+import GenericTable from './generic-table.js';
+import { Button, ScrollView, Window, WindowHeader } from 'react95';
+import type { SearchResults } from '../types/api.js';
 
-type ResultWindowProps = {
+type ResultWindowProps<T extends { id : number } > = SearchResults<T> & {
     query: string;
-    type: SearchType;
-    results: string[];
     onClose: () => void;
-};
+}
 
-function ResultWindow({query, type, results, onClose}: ResultWindowProps) {
-    if (results === null) {
-        return null;
-    }
-
+function ResultWindow<T extends { id : number}>({header, data, query, onClose}: ResultWindowProps<T>) {
     return (
         <dialog open className="absolute top-1/2 left-1/2 z-10 w-3/4 -translate-x-1/2 -translate-y-1/2">
-            <Window className="h-full w-full">
+            <Window className="w-full ">
+                <ScrollView>
                 <WindowHeader active className="flex items-center justify-between"> 
-                    <span>Search results for {query}</span>
+                    <span>Search results for "{query}"</span>
                     <Button onClick={onClose}>
                         <span>X</span>
                     </Button>
                 </WindowHeader> 
-                <ResultTable result={results} type={type}/>
+                <div className="h-[80svh] overflow-y-auto">
+                <GenericTable 
+                    header={header}
+                    data={data}
+                />
+                </div>
+                </ScrollView>
             </Window>
         </dialog>
     )

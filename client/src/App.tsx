@@ -1,14 +1,11 @@
 import { useState } from 'react';
 import { Button, TextInput, Select, Window, WindowHeader, styleReset } from 'react95';
 import { createGlobalStyle, ThemeProvider } from 'styled-components';
-
 import original from 'react95/dist/themes/original';
 import ms_sans_serif from 'react95/dist/fonts/ms_sans_serif.woff2';
 import ms_sans_serif_bold from 'react95/dist/fonts/ms_sans_serif_bold.woff2';
-
-import ResultWindow from './components/result-window';
-import { search } from './services/api.js';
-import type { SearchType } from './types/api.js';
+import SearchResult from './components/search-result.js';
+import { type SearchKind, searchRegistry } from './search/registry.js';
 
 const GlobalStyles = createGlobalStyle`
     ${styleReset}
@@ -26,40 +23,30 @@ const GlobalStyles = createGlobalStyle`
     }
     body, input, select, textarea {
       font-family: 'ms_sans_serif';
+      background: #008080;
     }
 `;
 
-const options = [
-    { value: 'TRACK' as SearchType, label: 'Track' },
-    { value: 'ALBUM' as SearchType, label: 'Album' },
-    { value: 'ARTIST' as SearchType, label: 'Artist' },
-];
-
 function App() {
-    const [type, setType] = useState<SearchType>('TRACK' as SearchType);
+    // need a state containing all the windows children() and keeps track of which one is active
+    const [type, setType] = useState<SearchKind>('ALBUM');
     const [query, setQuery] = useState('');
+    const [search, setSearch] = useState(false);
     const [submittedQuery, setSubmittedQuery] = useState('');
-    const [results, setResults] = useState<string[]>(null);
-
-    const handleSearch = async (e) => {
+    
+    const handleSearch = (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
         if (!query.trim()) return;
-    
-        try {
-            const searchResults = await search(query, type)
-            setResults(searchResults);
-            setSubmittedQuery(query);
-        } catch (err) {
-            console.log(err);
-        } 
+        setSubmittedQuery(query);
+        setSearch(true);
     };
     
     return (
-        <div className="p-4">
+        <div className="flex h-screen justify-center items-center">
             <GlobalStyles/>
             <ThemeProvider theme={original}>
-            <Window className="w-full h-screen p-10">
-                <WindowHeader active={true}>
+            <Window className="w-16/17 h-[95vh]">
+                <WindowHeader active>
                 <span>tidal-downloader.exe</span>
                 </WindowHeader>
                 <form onSubmit={handleSearch} className="flex flex-col items-center justify-center gap-2 h-full">
@@ -71,19 +58,24 @@ function App() {
                                 onChange={(e) => setQuery(e.target.value)}
                                 className="max-w-3/4 border border-gray-400 center"
                             />
-                            <Select
-                                value={type} 
-                                options={options}
-                                onChange={(e) => setType(e.value)}
+                            <Select<SearchKind>
+                                value={type}
+                                options={(Object.keys(searchRegistry) as SearchKind[]).map((key) => ({
+                                    value: key,
+                                    label: key,
+                                }))}
+                                onChange={(option) => setType(option.value)}
                             />
                     </div>
                     <Button type='submit'>Search</Button>
                 </form>
-                <ResultWindow
-                    query={submittedQuery}
-                    results={results}
-                    type={type}
-                    onClose={() => setResults(null)}/>
+                { search && 
+                    <SearchResult
+                        type={type}
+                        query={submittedQuery}
+                        onClose={() => {setSearch(false);}}
+                    />
+                }
             </Window>
             </ThemeProvider>
         </div>
