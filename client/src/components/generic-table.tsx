@@ -2,12 +2,13 @@ import { Button, Table, TableBody, TableDataCell, TableHead, TableHeadCell, Tabl
 import type { SearchResults } from '../types/api.js';
 
 type Props<T extends { id: number } > = SearchResults<T> & {
-    onClick: () => void;
+    loadMore: () => void;
     onSelect?: (item: T) => void;
 }
 
-function GenericTable<T extends { id: number }>({header, data, onClick, onSelect}: Props<T>) {
+function GenericTable<T extends { id: number }>({header, data, loadMore, onSelect}: Props<T>) {
     return (
+        <div>
         <Table>
             <TableHead>
                 <TableRow>
@@ -25,11 +26,12 @@ function GenericTable<T extends { id: number }>({header, data, onClick, onSelect
                     ))}
                     </TableRow>
                 )}
-                <Button onClick = {onClick}>
-                    <span>Load More</span>
-                </Button>
             </TableBody>
         </Table>
+        <Button onClick = {loadMore} className="w-screen">
+            <span>Load More</span>
+        </Button>
+        </div>
     )
 }
 

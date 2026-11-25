@@ -27,8 +27,10 @@ const server = http.createServer(async (req, res) => {
         }
     } else if (pathname === '/search' && req.method === 'GET') {
         const search = params.get('q');
+        const limit = params.get('limit');
+        const offset = params.get('offset');
         const type = params.get('type') as SearchType;
-        await handleSearch(res, search, type);
+        await handleSearch(res, search, type, limit, offset);
     } else if (match && req.method === 'GET') {
         const id = Number(match[2]);
         const type = match[1] as DownloadType;

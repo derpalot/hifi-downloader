@@ -12,16 +12,27 @@ type SearchResultsProps = {
 }
 
 function SearchResult({query, type, onClose}: SearchResultsProps) {
-    const [results, setResults] = useState<SearchResults<SearchDataMap[SearchKind]> | null>(null);
+    const [results, setResults] = useState<SearchResults<SearchDataMap[SearchKind]>>();
     const [error, setError] = useState<Error | null>(null); 
+    const [count, setCount] = useState(0);
 
     useEffect(() => {
-        search(query, type, 0)
-            .then(setResults)
+        const fetchData = async () => {
+            const info = await search(query, type, count);
+            if (results) {
+                const resultList = [...results.data, ...info.data];
+                setResults({ header: results.header, data: resultList });
+            } else {
+                setResults(info);
+            }
+        }
+
+        fetchData()
             .catch(err => setError(
                 err instanceof Error ? err : new Error('An unexpected error occurred.')
             ));
-    }, [query, type]);
+    }, [count]);
+
 
     if (error) {
         return (
@@ -42,6 +53,7 @@ function SearchResult({query, type, onClose}: SearchResultsProps) {
             header={results.header}
             data={results.data}
             onClose={onClose}
+            loadMore={() => setCount(count + 20)}
         />
     );
 }

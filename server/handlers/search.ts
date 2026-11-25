@@ -1,4 +1,5 @@
 import http from 'http';
+import config from '../config.js';
 import { searchAlbums, searchArtists, searchTracks } from '../services/index.js';
 
 const searchers = {
@@ -12,13 +13,13 @@ export type SearchType = keyof typeof searchers;
 const isSearchType = (t: string | null): t is SearchType =>
     t !== null && Object.hasOwn(searchers, t);
 
-export async function handleSearch(res: http.ServerResponse, query: string | null, type: SearchType): Promise<void>{
+export async function handleSearch(res: http.ServerResponse, query: string | null, type: SearchType, limit: number = config.limit, offset: number = 0): Promise<void>{
     let results = JSON.stringify({ error: 'Missing or invalid "q" or "type" parameter' });
     let statusCode = 400;
 
     if (query && isSearchType(type)) {
         statusCode = 200;
-        results = JSON.stringify(await searchers[type](query));
+        results = JSON.stringify(await searchers[type](query, limit, offset));
     }
     res.writeHead(statusCode, {'Content-Type': 'application/json'});
     res.end(results);

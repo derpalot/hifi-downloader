@@ -2,13 +2,14 @@ TODO
 - [ ] loading
 - [ ] cursors
 - [ ] dial up noise on error window only probs
+- [ ] styling
 
 WIP
-- [ ] pixelated image of artist/album/track
 - [ ] download progress bar with hourglass
-- [ ] load more proc search with offset 
 
 DONE
+- [X] load more proc search with offset 
+- [X] pixelated image of artist/album/track
 - [X] teal background
 - [X] result table respective of result type
 - [X] error window

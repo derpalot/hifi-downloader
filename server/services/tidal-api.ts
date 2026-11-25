@@ -70,17 +70,17 @@ export async function fetchLyrics(id: number): Promise<type.Lyrics | null> {
 
 // ----- Search Functions -----
 
-export async function searchTracks(query: string, limit: number=config.limit, offset: number=0): Promise<type.Track[]> {
+export async function searchTracks(query: string, limit: number, offset: number): Promise<type.Track[]> {
     const res = await tidalFetch<type.SearchTrackResponse>(`/search/?s=${encodeURIComponent(query)}&limit=${limit}&offset=${offset}`);
     return res.data.items;
 }
 
-export async function searchAlbums(query: string, limit: number=config.limit, offset: number=0): Promise<type.Album[]> {
+export async function searchAlbums(query: string, limit: number, offset: number): Promise<type.Album[]> {
     const res = await tidalFetch<type.SearchAlbumResponse>(`/search/?al=${encodeURIComponent(query)}&limit=${limit}&offset=${offset}`);
     return res.data.albums.items;
 }
 
-export async function searchArtists(query: string, limit: number=config.limit, offset: number=0): Promise<type.Artist[]> {
+export async function searchArtists(query: string, limit: number, offset: number): Promise<type.Artist[]> {
     const res = await tidalFetch<type.SearchArtistResponse>(`/search/?a=${encodeURIComponent(query)}&limit=${limit}&offset=${offset}`);
     return res.data.artists.items;
 }
