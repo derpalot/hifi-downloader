@@ -1,11 +1,11 @@
 TODO 
 - [ ] loading
 - [ ] cursors
-- [ ] dial up noise on error window only probs
 - [ ] styling
+- [ ] dial up noise on error window only probs
 
 WIP
-- [ ] download progress bar with hourglass
+- [ ] download progress bar with hourglass with axios i think 
 
 DONE
 - [X] load more proc search with offset 

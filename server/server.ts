@@ -5,7 +5,6 @@ import { handleDownload, handleSearch } from './handlers/index.js';
 import type { DownloadType, SearchType } from './handlers/index.js';
 
 const server = http.createServer(async (req, res) => {
-
     const url = new URL(req.url ?? '/', 'http://localhost');
     const params = url.searchParams;
     const pathname = url.pathname;
@@ -25,16 +24,19 @@ const server = http.createServer(async (req, res) => {
             res.statusCode = 503;
             res.end(`Hifi Tidal API connection unreachable`);
         }
+
     } else if (pathname === '/search' && req.method === 'GET') {
         const search = params.get('q');
         const limit = params.get('limit');
         const offset = params.get('offset');
         const type = params.get('type') as SearchType;
-        await handleSearch(res, search, type, limit, offset);
+        handleSearch(res, search, type, limit, offset);
+
     } else if (match && req.method === 'GET') {
         const id = Number(match[2]);
         const type = match[1] as DownloadType;
-        await handleDownload(res, type, id);
+        handleDownload(res, type, id);
+
     } else {
         res.statusCode = 404;
         res.setHeader('Content-Type', 'text/plain');

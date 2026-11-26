@@ -3,9 +3,9 @@ import path from 'path';
 import { tmpdir } from 'os';
 import { pipeline } from 'stream';
 import { mkdtemp, rm } from 'fs/promises';
+import zipDownloads from '../services/utils.js';
 import downloadAlbum from '../services/album-downloader.js';
 import downloadTrack from '../services/track-downloader.js';
-import zipDownloads from '../services/utils.js';
 
 export type DownloadType = 'ALBUM' | 'TRACK';
 

@@ -1,13 +1,22 @@
+// ----- Artist ----- 
+
 export interface Artist {
     id: number; 
     name: string;
     picture: string;
 }
 
+// ----- Album ----- 
+
 export interface AlbumSummary {
     id: number;
     title: string;
     cover: string;
+}
+
+export interface AlbumItem {
+    item: Track;
+    type: string;
 }
 
 export interface Album extends AlbumSummary {
@@ -19,10 +28,7 @@ export interface Album extends AlbumSummary {
     items: AlbumItem[];
 }
 
-export interface AlbumItem {
-    item: Track;
-    type: string;
-}
+// ----- Track -----
 
 export interface Lyrics {
     trackId: number;
