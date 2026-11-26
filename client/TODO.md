@@ -3,9 +3,11 @@ TODO
 - [ ] cursors
 - [ ] styling
 - [ ] dial up noise on error window only probs
+- [ ] tidy up app.tsx and separate it into components
 
 WIP
 - [ ] download progress bar with hourglass with axios i think 
+- [ ] error handling downloading when there is no flac file available
 
 DONE
 - [X] load more proc search with offset 

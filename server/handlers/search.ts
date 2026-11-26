@@ -9,7 +9,7 @@ const searchers = {
 } as const;
 
 const isSearchType = (t: string | null): t is SearchType => (
-    t !== null && Object.hasOwn(searchers, t);
+    t !== null && Object.hasOwn(searchers, t)
 );
 
 export type SearchType = keyof typeof searchers;
@@ -25,11 +25,16 @@ export async function handleSearch(
     let statusCode = 400;
     let results = JSON.stringify({ error: 'Missing or invalid "q" or "type" parameter' });
 
-    if (query && isSearchType(type)) {
-        statusCode = 200;
-        results = JSON.stringify(await searchers[type](query, limit, offset));
-    }
+    try {
+        if (query && isSearchType(type)) {
+            statusCode = 200;
+            results = JSON.stringify(await searchers[type](query, limit, offset));
+        }
 
+    } catch (err) {
+        statusCode = 500;
+        results = JSON.stringify(err);
+    }
     res.writeHead(statusCode, {'Content-Type': 'application/json'});
     res.end(results);
 }

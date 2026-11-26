@@ -1,4 +1,4 @@
-
+// this should handle the download progres bar and the error handling when the download is not valid for song/album
  const download = () => {
     axios({
         url: 'https://www.placecage.com/3499/3499',
@@ -9,3 +9,4 @@
         console.log('response has arrived');
     });
 };
+
