@@ -38,13 +38,15 @@ function SearchResult({query, type, onClose}: SearchResultsProps) {
         return (
             <ErrorWindow
                 error={error.message}
-                onClick={onClose}
+                onClose={onClose}
             />
         )
     }
 
     if (!results) {
-        return <div>Loading...</div>;
+        return (
+            <div>Loading...</div>
+        )
     }
 
     return (

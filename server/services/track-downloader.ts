@@ -57,11 +57,15 @@ async function getAudioTrack(id: number): Promise<AudioTrack>{
     return track
 }
 
-async function downloadTrack(id: number, dir: string): Promise<ZipEntry[]> {
+async function downloadTrack(id: number, dir: string, onFile?: (file: ZipEntry) => void ): Promise<ZipEntry[]> {
     const track = await getAudioTrack(id);
     const source = getTrackPlaylist(track.playlists);
     const dest = await fetchTrack(source.segments, path.join(dir, `${id}.mp4`));
-    return addMetadata(dest, id, dir);
+    const result = await addMetadata(dest, id, dir);
+    for (const item of result) {
+        onFile?.({source: item.source,  archivePath: item.archivePath});
+    }
+    return result;
 }
 
 export default downloadTrack;

@@ -1,4 +1,4 @@
-function PixelatedImage({ src }: { src: string }) {
+function PixelatedImage({src}: {src: string}) {
   const draw = (canvas: HTMLCanvasElement | null) => {
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
@@ -19,7 +19,7 @@ function PixelatedImage({ src }: { src: string }) {
     };
   };
 
-  return <canvas ref={draw} style={{ width: 120, height: 120}} />;
+  return <canvas ref={draw} style={{width: 120, height: 120}} />;
 }
 
 export default PixelatedImage;

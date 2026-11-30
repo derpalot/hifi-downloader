@@ -1,22 +1,19 @@
-import yazl from 'yazl';
-import { stat } from 'fs/promises';
-import type { ZipFile } from 'yazl';
-import type { ZipEntry } from '../types/index.js';
+import { fetchTrackInfo, fetchAlbum } from '../services/tidal-api.js';
+import type { DownloadType } from '../handlers/download.js';
 
-export function zipDownloads(files: ZipEntry[]): ZipFile {
-    const zip = new yazl.ZipFile();
-    for (const file of files) {
-        zip.addFile(file.source, file.archivePath, { compress: false });
+export async function getTrackCount(type: DownloadType, id: number): Promise<number> {
+    if (type === 'TRACK') {
+        return 1;
     }
-    zip.end();
-    return zip;
+    return (await fetchAlbum(id)).numberOfTracks;
 }
 
-export async function getSize(files: ZipEntry[]): Promise<number> {
-    let total = 0;    
-    for (const file of files) {
-        const stats = await stat(file.source)
-        total += stats.size
+export async function getTitle(type: DownloadType, id: number): Promise<string> {
+    let info;
+    if (type === 'TRACK') {
+        info = await fetchTrackInfo(id)
+    } else {
+        info = await fetchAlbum(id)
     }
-    return total;
+    return info.title;
 }

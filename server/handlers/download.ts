@@ -1,9 +1,10 @@
 import http from 'http';
 import path from 'path';
+import { ZipFile } from 'yazl';
 import { tmpdir } from 'os';
 import { pipeline } from 'stream';
 import { mkdtemp, rm } from 'fs/promises';
-import { getSize, zipDownloads } from '../services/utils.js';
+import { getTitle, getTrackCount } from '../services/utils.js';
 import downloadAlbum from '../services/album-downloader.js';
 import downloadTrack from '../services/track-downloader.js';
 
@@ -18,29 +19,29 @@ export async function handleDownload(res: http.ServerResponse, type: DownloadTyp
     const tmp = await mkdtemp(path.join(tmpdir(), 'tidal-dl-')); 
     const cleanup = () => void rm(tmp, { recursive: true, force: true }).catch(() => {});
     res.once('close', cleanup);
+
+    const title = await getTitle(type, id);
+    const trackCount = await getTrackCount(type, id);
+    
+    res.writeHead(200, {
+        'Content-Type': 'application/zip',
+        'Content-Disposition': `attachment; filename*=UTF-8''${encodeURIComponent(title)}.zip`,
+        'Track-Count': String(trackCount),
+    });
+    res.flushHeaders();
+
+    const zip = new ZipFile();
+
+    pipeline(zip.outputStream, res, (err) => {
+        if (err) console.error('Download stream failed:', err);
+    });
+
     try {
-        const files = await downloaders[type as DownloadType](id, tmp);
-        const first = files[0];
-        if (!first) throw new Error('No files downloaded');
-        const fileName = first.archivePath.split(path.sep)[0] || 'download';
-        const size = await getSize(files);
-        const zip = zipDownloads(files);
-        res.writeHead(200, {
-            'Content-Type': 'application/zip',
-            'Content-Disposition': `attachment; filename*=UTF-8''${encodeURIComponent(fileName)}.zip`,
-            'Content-Length': size
+        await downloaders[type](id, tmp, (file) => {
+            zip.addFile(file.source , file.archivePath, {compress: false});
         });
-        pipeline(zip.outputStream, res, (err) => {
-            if (err) console.error('Download stream failed:', err);
-        });
-    } catch (err) {
-        console.error(err);
-        if (res.headersSent) {
-            res.destroy();
-        } else {
-            res.statusCode = 500;
-            res.setHeader('Content-Type', 'text/plain');
-            res.end('Invalid Download');
-        }
+        zip.end();
+    } catch {
+        res.destroy();
     }
 }

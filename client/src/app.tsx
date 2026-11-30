@@ -1,9 +1,12 @@
-import { useState } from 'react';
 import { Button, TextInput, Select, Window, WindowHeader, styleReset } from 'react95';
 import { createGlobalStyle, ThemeProvider } from 'styled-components';
+import icon from './assets/download.svg';
 import original from 'react95/dist/themes/original';
 import ms_sans_serif from 'react95/dist/fonts/ms_sans_serif.woff2';
 import ms_sans_serif_bold from 'react95/dist/fonts/ms_sans_serif_bold.woff2';
+
+import { useState } from 'react';
+import DownloadWindow from './components/download/download-window.js';
 import SearchResult from './components/search-result.js';
 import { type SearchKind, searchRegistry } from './search/registry.js';
 
@@ -32,6 +35,7 @@ function App() {
     const [type, setType] = useState<SearchKind>('ALBUM');
     const [query, setQuery] = useState('');
     const [search, setSearch] = useState(false);
+    const [download, setDownload] = useState(false);
     const [submittedQuery, setSubmittedQuery] = useState('');
     
     const handleSearch = (e: React.SubmitEvent<HTMLFormElement>) => {
@@ -40,17 +44,29 @@ function App() {
         setSubmittedQuery(query);
         setSearch(true);
     };
+
+    const displayDownloads = () => {
+        setDownload(true);
+    };
+    
+    //const displayDownloads = 
     
     return (
         <div className="flex h-screen justify-center items-center">
             <GlobalStyles/>
             <ThemeProvider theme={original}>
-            <Window className="w-16/17 h-[95vh]">
+            <Window className="!flex !flex-col w-16/17 h-[95vh]">
+
                 <WindowHeader active>
                 <span>tidal-downloader.exe</span>
                 </WindowHeader>
-                <form onSubmit={handleSearch} className="flex flex-col items-center justify-center gap-2 h-full">
-                    <div className="flex items-center gap-2 max-w-md">
+
+                <div className="grid flex-1">
+                    <form
+                        onSubmit={handleSearch} 
+                        className="col-start-1 row-start-1 flex flex-col items-center justify-center gap-2">
+                    
+                        <div className="flex items-center gap-2 max-w-md">
                             <TextInput
                                 type="text"
                                 value={query}
@@ -58,6 +74,7 @@ function App() {
                                 onChange={(e) => setQuery(e.target.value)}
                                 className="max-w-3/4 border border-gray-400 center"
                             />
+
                             <Select<SearchKind>
                                 value={type}
                                 options={(Object.keys(searchRegistry) as SearchKind[]).map((key) => ({
@@ -65,10 +82,23 @@ function App() {
                                     label: key,
                                 }))}
                                 onChange={(option) => setType(option.value)}
-                            />
+                                />
+                        </div>
+                        <Button type='submit'>Search</Button>
+                    </form>
+
+                    <div className="col-start-1 row-start-1 flex items-start justify-end p-2!">
+                        <Button onClick={displayDownloads}><img src={icon} /></Button>
                     </div>
-                    <Button type='submit'>Search</Button>
-                </form>
+
+                </div>
+
+                { download&& 
+                    <DownloadWindow
+                        onClose={() => {setDownload(false);}}
+                    />
+                }
+
                 { search && 
                     <SearchResult
                         type={type}
