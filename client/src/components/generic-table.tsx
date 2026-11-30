@@ -1,5 +1,5 @@
-import { Button, Table, TableBody, TableDataCell, TableHead, TableHeadCell, TableRow } from 'react95';
 import type { SearchResults } from '../types/api.js';
+import { Button, Table, TableBody, TableDataCell, TableHead, TableHeadCell, TableRow } from 'react95';
 
 type Props<T extends { id: number } > = SearchResults<T> & {
     loadMore: () => void;

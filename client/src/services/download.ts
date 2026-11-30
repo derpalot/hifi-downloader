@@ -1,12 +1,12 @@
-// this should handle the download progres bar and the error handling when the download is not valid for song/album
- const download = () => {
-    axios({
-        url: 'https://www.placecage.com/3499/3499',
-        onDownloadProgress(progress) {
-            console.log('download progress:', progress);
-        }
-    }).then(response => {
-        console.log('response has arrived');
-    });
-};
+import type { DownloadType } from '../types/download.js';
 
+function download(type: DownloadType, id: number) {
+    const a = document.createElement('a');
+    a.href = `/download/${type}/${id}`;
+    a.download = '';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+}
+
+export default download;

@@ -1,12 +1,10 @@
+import { useState } from 'react';
 import { Button, TextInput, Select, Window, WindowHeader, styleReset } from 'react95';
 import { createGlobalStyle, ThemeProvider } from 'styled-components';
-import icon from './assets/download.svg';
 import original from 'react95/dist/themes/original';
 import ms_sans_serif from 'react95/dist/fonts/ms_sans_serif.woff2';
 import ms_sans_serif_bold from 'react95/dist/fonts/ms_sans_serif_bold.woff2';
 
-import { useState } from 'react';
-import DownloadWindow from './components/download/download-window.js';
 import SearchResult from './components/search-result.js';
 import { type SearchKind, searchRegistry } from './search/registry.js';
 
@@ -35,7 +33,6 @@ function App() {
     const [type, setType] = useState<SearchKind>('ALBUM');
     const [query, setQuery] = useState('');
     const [search, setSearch] = useState(false);
-    const [download, setDownload] = useState(false);
     const [submittedQuery, setSubmittedQuery] = useState('');
     
     const handleSearch = (e: React.SubmitEvent<HTMLFormElement>) => {
@@ -45,12 +42,6 @@ function App() {
         setSearch(true);
     };
 
-    const displayDownloads = () => {
-        setDownload(true);
-    };
-    
-    //const displayDownloads = 
-    
     return (
         <div className="flex h-screen justify-center items-center">
             <GlobalStyles/>
@@ -87,17 +78,7 @@ function App() {
                         <Button type='submit'>Search</Button>
                     </form>
 
-                    <div className="col-start-1 row-start-1 flex items-start justify-end p-2!">
-                        <Button onClick={displayDownloads}><img src={icon} /></Button>
-                    </div>
-
                 </div>
-
-                { download&& 
-                    <DownloadWindow
-                        onClose={() => {setDownload(false);}}
-                    />
-                }
 
                 { search && 
                     <SearchResult

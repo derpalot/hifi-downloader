@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import ResultWindow from './result-window.js';
-import ErrorWindow from './error-window.js';
 import search from '../services/search.js';
+import ErrorWindow from './error-window.js';
+import ResultWindow from './result-window.js';
 import type { SearchResults } from '../types/api.js';
 import type { SearchDataMap, SearchKind } from '../search/registry.js';
 

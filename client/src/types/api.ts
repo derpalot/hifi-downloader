@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-export type DownloadType = 'TRACK' | 'ALBUM';
 
 export type SearchResults<T extends { id : number}> = {
     header: Header<T>[];

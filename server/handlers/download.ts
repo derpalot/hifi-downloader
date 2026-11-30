@@ -21,12 +21,10 @@ export async function handleDownload(res: http.ServerResponse, type: DownloadTyp
     res.once('close', cleanup);
 
     const title = await getTitle(type, id);
-    const trackCount = await getTrackCount(type, id);
     
     res.writeHead(200, {
         'Content-Type': 'application/zip',
         'Content-Disposition': `attachment; filename*=UTF-8''${encodeURIComponent(title)}.zip`,
-        'Track-Count': String(trackCount),
     });
     res.flushHeaders();
 

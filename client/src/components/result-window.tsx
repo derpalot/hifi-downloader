@@ -1,6 +1,6 @@
 import GenericTable from './generic-table.js';
-import { Button, ScrollView, Window, WindowHeader } from 'react95';
 import type { SearchResults } from '../types/api.js';
+import { Button, ScrollView, Window, WindowHeader } from 'react95';
 
 type ResultWindowProps<T extends { id : number } > = SearchResults<T> & {
     query: string;
