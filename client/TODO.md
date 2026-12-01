@@ -1,13 +1,12 @@
 TODO 
 - [ ] loading
-- [ ] remove load more when can no longer fetch anymore
 - [ ] styling
+- [ ] z-index raise with each new window opened
 - [ ] tidy up app.tsx and separate it into components
 - [ ] homepage moving up after search looking into that
 
 WIP
-- [ ] download progress bar with hourglass with axios i think 
-- [ ] download window accessible via homepage useContext to store data.
+- [ ] remove load more when can no longer fetch anymore
 - [ ] error handling downloading when there is no flac file available
 
 DONE

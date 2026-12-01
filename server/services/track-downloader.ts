@@ -35,7 +35,7 @@ async function fetchTrack(segments: Segment[], dest: string): Promise<string> {
 }
 
 // only search if are flac available mpd
-function getTrackPlaylist(playlists: Playlist[]): Playlist {
+export function getTrackPlaylist(playlists: Playlist[]): Playlist {
     const playlist = playlists
                         .filter((p) => p.attributes.CODECS.toLowerCase().includes('flac'))
                         .sort((a,b) => a.attributes.BANDWIDTH - b.attributes.BANDWIDTH);
@@ -44,7 +44,7 @@ function getTrackPlaylist(playlists: Playlist[]): Playlist {
     return source;
 }
 
-async function getAudioTrack(id: number): Promise<AudioTrack>{
+export async function getAudioTrack(id: number): Promise<AudioTrack>{
     const manifest = await fetchTrackManifest(id);
     const res = await fetch(manifest.attributes.uri, {
         signal: AbortSignal.timeout(config.timeout)

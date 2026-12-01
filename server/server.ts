@@ -1,7 +1,7 @@
 import http from 'http';
 import config from './config.js';
 import { testConnection } from './services/index.js';
-import { handleDownload, handleSearch } from './handlers/index.js';
+import { handleDownload, handleSearch, checkAvail } from './handlers/index.js';
 import type { DownloadType, SearchType } from './handlers/index.js';
 
 const server = http.createServer(async (req, res) => {
@@ -32,10 +32,11 @@ const server = http.createServer(async (req, res) => {
         const type = params.get('type') as SearchType;
         handleSearch(res, search, type, limit, offset);
 
-    } else if (match && req.method === 'GET') {
+    } else if (match) {
         const id = Number(match[2]);
         const type = match[1] as DownloadType;
-        handleDownload(res, type, id);
+        if (req.method === 'HEAD') checkAvail(res, type, id);
+        else if (req.method === 'GET') handleDownload(res, type, id);
 
     } else {
         res.statusCode = 404;

@@ -4,7 +4,7 @@ import { ZipFile } from 'yazl';
 import { tmpdir } from 'os';
 import { pipeline } from 'stream';
 import { mkdtemp, rm } from 'fs/promises';
-import { getTitle, getTrackCount } from '../services/utils.js';
+import { getTitle } from '../services/utils.js';
 import downloadAlbum from '../services/album-downloader.js';
 import downloadTrack from '../services/track-downloader.js';
 
@@ -15,13 +15,13 @@ const downloaders = {
     ALBUM: downloadAlbum,
 }
 
+
 export async function handleDownload(res: http.ServerResponse, type: DownloadType, id: number): Promise<void> {
     const tmp = await mkdtemp(path.join(tmpdir(), 'tidal-dl-')); 
     const cleanup = () => void rm(tmp, { recursive: true, force: true }).catch(() => {});
     res.once('close', cleanup);
-
-    const title = await getTitle(type, id);
     
+    const title = await getTitle(type, id);
     res.writeHead(200, {
         'Content-Type': 'application/zip',
         'Content-Disposition': `attachment; filename*=UTF-8''${encodeURIComponent(title)}.zip`,
