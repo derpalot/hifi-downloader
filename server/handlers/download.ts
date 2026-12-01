@@ -15,8 +15,11 @@ const downloaders = {
     ALBUM: downloadAlbum,
 }
 
-
-export async function handleDownload(res: http.ServerResponse, type: DownloadType, id: number): Promise<void> {
+export async function handleDownload(
+    res: http.ServerResponse, 
+    type: DownloadType, 
+    id: number
+): Promise<void> {
     const tmp = await mkdtemp(path.join(tmpdir(), 'tidal-dl-')); 
     const cleanup = () => void rm(tmp, { recursive: true, force: true }).catch(() => {});
     res.once('close', cleanup);

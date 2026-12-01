@@ -1,8 +1,9 @@
 import http from 'http';
 import config from './config.js';
-import { testConnection } from './services/index.js';
-import { handleDownload, handleSearch, checkAvail } from './handlers/index.js';
-import type { DownloadType, SearchType } from './handlers/index.js';
+import { testConnection } from './services/tidal-api.js';
+import handleAvailable from './handlers/available.js';
+import { type SearchType, handleSearch } from './handlers/search.js';
+import { type DownloadType, handleDownload} from './handlers/download.js';
 
 const server = http.createServer(async (req, res) => {
     const url = new URL(req.url ?? '/', 'http://localhost');
@@ -35,7 +36,7 @@ const server = http.createServer(async (req, res) => {
     } else if (match) {
         const id = Number(match[2]);
         const type = match[1] as DownloadType;
-        if (req.method === 'HEAD') checkAvail(res, type, id);
+        if (req.method === 'HEAD') handleAvailable(res, type, id);
         else if (req.method === 'GET') handleDownload(res, type, id);
 
     } else {

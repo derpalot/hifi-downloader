@@ -1,16 +1,3 @@
-import type { ReactNode } from 'react';
-
-export type SearchResults<T extends { id : number}> = {
-    header: Header<T>[];
-    data: T[];
-}
-
-export type Header<T> = {
-    key: keyof T & string;          
-    label: string;
-    render: (row: T) => ReactNode;
-}
-
 export type AlbumItem = {
     item: Track;
     type: string;

@@ -1,7 +1,7 @@
-import PixelatedImage from '../services/pixelate-image.js';
 import DownloadButton from '../components/download-button.js';
-import { coverUrl, formatDuration } from '../services/utils.js';
-import type { Header, Artist, Album, Track } from '../types/api.js';
+import { coverUrl, formatDuration, PixelatedImage } from '../services/utils.js';
+import type { Artist, Album, Track } from '../types/api.js';
+import type { Header } from '../types/search.js';
 
 export const artistHeaders: Header<Artist>[] = [
     { key: 'picture', label: 'Artwork', render: a => <PixelatedImage src={coverUrl(a.picture, 160)}/>},

@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react';
 import search from '../services/search.js';
-import ErrorWindow from './error-window.js';
+import StatusWindow from './status-window.js';
 import ResultWindow from './result-window.js';
-import type { SearchResults } from '../types/api.js';
-import type { SearchDataMap, SearchKind } from '../search/registry.js';
+import type { SearchDataMap, SearchKind, SearchResults, Status } from '../types/search.js';
 
 type SearchResultsProps = {
     query: string;
@@ -13,10 +12,13 @@ type SearchResultsProps = {
 
 function SearchResult({query, type, onClose}: SearchResultsProps) {
     const [results, setResults] = useState<SearchResults<SearchDataMap[SearchKind]>>();
-    const [error, setError] = useState<Error | null>(null); 
+    const [status, setStatus] = useState<Status>('loading'); 
+    const [message, setMessage] = useState('loading...'); 
     const [count, setCount] = useState(0);
 
     useEffect(() => {
+        setStatus('loading');
+        setMessage('loading...');
         const fetchData = async () => {
             const info = await search(query, type, count);
             if (results) {
@@ -28,24 +30,19 @@ function SearchResult({query, type, onClose}: SearchResultsProps) {
         }
 
         fetchData()
-            .catch(err => setError(
-                err instanceof Error ? err : new Error('An unexpected error occurred.')
-            ));
+            .catch(() => { setStatus('error');
+                         setMessage('An unexpected error occurred.');});
     }, [count]);
 
 
-    if (error) {
+    if (!results ) {
         return (
-            <ErrorWindow
-                error={error.message}
+            <StatusWindow
+                type={status}
+                message={message}
                 onClose={onClose}
-            />
-        )
-    }
-
-    if (!results) {
-        return (
-            <div>Loading...</div>
+            >
+            </StatusWindow>
         )
     }
 

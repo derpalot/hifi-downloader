@@ -1,5 +1,6 @@
 import config from '../config.js';
-import type * as Tidal from '../types/index.js';
+import type * as Tidal from '../types/api.js';
+import type * as Music from '../types/music.js';
 
 // ----- Helper -----
 
@@ -29,32 +30,22 @@ export async function testConnection(): Promise<string> {
 
 // ----- Getters -----
 
-export async function fetchTrackInfo(id: number): Promise<Tidal.Track> {
+export async function fetchTrackInfo(id: number): Promise<Music.Track> {
     const res = await tidalFetch<Tidal.TrackInfoResponse>(`/info/?id=${id}`);
     return res.data;
 }
 
-export async function fetchAlbum(id: number): Promise<Tidal.Album> {
+export async function fetchAlbum(id: number): Promise<Music.Album> {
     const res = await tidalFetch<Tidal.AlbumResponse>(`/album/?id=${id}`);
     return res.data;
 }
 
-export async function fetchTrackManifest(id: number): Promise<Tidal.Manifest> {
-    const res = await tidalFetch<Tidal.TrackManifestResponse>(`/trackManifests/?id=${id}`)
-    return res.data.data;
-}
-
-export async function fetchCoverArt(id: number): Promise<Tidal.Cover[]> {
+export async function fetchCoverArt(id: number): Promise<Music.Cover[]> {
     const res = await tidalFetch<Tidal.TrackCoverResponse>(`/cover/?id=${id}`)
     return res.covers;
 }
 
-export async function fetchArtist(id: number): Promise<Tidal.ArtistResponse> {
-    const res = await tidalFetch<Tidal.ArtistResponse>(`/artist/?f=${id}`)
-    return res;
-}
-
-export async function fetchLyrics(id: number): Promise<Tidal.Lyrics | null> {
+export async function fetchLyrics(id: number): Promise<Music.Lyrics | null> {
     try {
         const res = await tidalFetch<Tidal.TrackLyricsResponse>(`/lyrics/?id=${id}`);
         return res.lyrics;
@@ -66,19 +57,29 @@ export async function fetchLyrics(id: number): Promise<Tidal.Lyrics | null> {
     }
 }
 
+export async function fetchTrackManifest(id: number): Promise<Tidal.Manifest> {
+    const res = await tidalFetch<Tidal.TrackManifestResponse>(`/trackManifests/?id=${id}`)
+    return res.data.data;
+}
+
+export async function fetchArtist(id: number): Promise<Tidal.ArtistResponse> {
+    const res = await tidalFetch<Tidal.ArtistResponse>(`/artist/?f=${id}`)
+    return res;
+}
+
 // ----- Search Functions -----
 
-export async function searchTracks(query: string, limit: number, offset: number): Promise<Tidal.Track[]> {
+export async function searchTracks(query: string, limit: number, offset: number): Promise<Music.Track[]> {
     const res = await tidalFetch<Tidal.SearchTrackResponse>(`/search/?s=${encodeURIComponent(query)}&limit=${limit}&offset=${offset}`);
     return res.data.items;
 }
 
-export async function searchAlbums(query: string, limit: number, offset: number): Promise<Tidal.Album[]> {
+export async function searchAlbums(query: string, limit: number, offset: number): Promise<Music.Album[]> {
     const res = await tidalFetch<Tidal.SearchAlbumResponse>(`/search/?al=${encodeURIComponent(query)}&limit=${limit}&offset=${offset}`);
     return res.data.albums.items;
 }
 
-export async function searchArtists(query: string, limit: number, offset: number): Promise<Tidal.Artist[]> {
+export async function searchArtists(query: string, limit: number, offset: number): Promise<Music.Artist[]> {
     const res = await tidalFetch<Tidal.SearchArtistResponse>(`/search/?a=${encodeURIComponent(query)}&limit=${limit}&offset=${offset}`);
     return res.data.artists.items;
 }

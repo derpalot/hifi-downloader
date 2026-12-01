@@ -1,4 +1,4 @@
-import type { SearchResults } from '../types/api.js';
+import type { SearchResults } from '../types/search.js';
 import { Button, Table, TableBody, TableDataCell, TableHead, TableHeadCell, TableRow } from 'react95';
 
 type Props<T extends { id: number } > = SearchResults<T> & {
@@ -6,7 +6,8 @@ type Props<T extends { id: number } > = SearchResults<T> & {
     onSelect?: (item: T) => void;
 }
 
-function GenericTable<T extends { id: number }>({header, data, loadMore, onSelect}: Props<T>) {
+function GenericTable<T extends { id: number }>(
+    {header, data, loadMore, onSelect}: Props<T>) {
     return (
         <div>
         <Table>

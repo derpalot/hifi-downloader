@@ -5,7 +5,8 @@ import config from '../config.js';
 import { writeFile } from 'fs/promises';
 import { fetchLyrics, fetchCoverArt, fetchTrackInfo } from './tidal-api.js';
 import type { Video } from 'ffmpeg';
-import type { Track, ZipEntry } from '../types/index.js';
+import type { Track } from '../types/music.js';
+import type { ZipEntry } from '../types/download.js';
 
 async function downloadLyrics(id: number, dest: string): Promise<string | null> {
     const response = await fetchLyrics(id);
@@ -54,12 +55,17 @@ function tagAudio(track: Video, info: Track): void {
         });
 }
 
-async function addMetadata(source: string, id: number, dir: string): Promise<ZipEntry[]> {
+async function addMetadata(
+    source: string,
+    id: number, 
+    dir: string
+): Promise<ZipEntry[]> {
     const res: ZipEntry[] = [];
     const dest = path.join(dir, `${id}.flac`);
     const track = await ffmpeg(source);
     const [info, coverFile, lyricsFile] = await Promise.all([
-            fetchTrackInfo(id), downloadCover(id, dir), downloadLyrics(id, path.join(dir, `${id}.lrc`))]);
+            fetchTrackInfo(id), downloadCover(id, dir),
+            downloadLyrics(id, path.join(dir, `${id}.lrc`))]);
     const title = sanitize(info.title);
         
     remuxAudio(track); 

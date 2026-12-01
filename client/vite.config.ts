@@ -6,8 +6,8 @@ import { defineConfig } from 'vite'
 export default defineConfig({
     server: {
         proxy: {
-            '/search': 'http://localhost:3000',
             '/download': 'http://localhost:3000',
+            '/search': 'http://localhost:3000',
         }
     },
     plugins: [react(), tailwindcss()],

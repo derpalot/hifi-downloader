@@ -6,7 +6,7 @@ import ms_sans_serif from 'react95/dist/fonts/ms_sans_serif.woff2';
 import ms_sans_serif_bold from 'react95/dist/fonts/ms_sans_serif_bold.woff2';
 
 import SearchResult from './components/search-result.js';
-import { type SearchKind, searchRegistry } from './search/registry.js';
+import { type SearchKind, searchRegistry } from './types/search.js';
 
 const GlobalStyles = createGlobalStyle`
     ${styleReset}
@@ -29,7 +29,6 @@ const GlobalStyles = createGlobalStyle`
 `;
 
 function App() {
-    // need a state containing all the windows children() and keeps track of which one is active
     const [type, setType] = useState<SearchKind>('ALBUM');
     const [query, setQuery] = useState('');
     const [search, setSearch] = useState(false);

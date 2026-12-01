@@ -1,6 +1,6 @@
 import http from 'http';
 import config from '../config.js';
-import { searchAlbums, searchArtists, searchTracks } from '../services/index.js';
+import { searchAlbums, searchArtists, searchTracks } from '../services/tidal-api.js';
 
 const searchers = {
     TRACK: searchTracks,
@@ -14,7 +14,6 @@ const isSearchType = (t: string | null): t is SearchType => (
 
 export type SearchType = keyof typeof searchers;
 
-// add try and catch here when searching but hifi api is not running
 export async function handleSearch(
     res: http.ServerResponse, 
     query: string | null, 
@@ -30,11 +29,11 @@ export async function handleSearch(
             statusCode = 200;
             results = JSON.stringify(await searchers[type](query, limit, offset));
         }
-
     } catch (err) {
         statusCode = 500;
         results = JSON.stringify(err);
     }
+
     res.writeHead(statusCode, {'Content-Type': 'application/json'});
     res.end(results);
 }

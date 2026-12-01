@@ -4,7 +4,8 @@ import addMetadata from './ffmpeg-metadata.js';
 import { open } from 'fs/promises';
 import { parse } from 'mpd-parser';
 import { fetchTrackManifest } from './tidal-api.js';
-import type { AudioTrack, Playlist, Segment, ZipEntry } from '../types/index.js';
+import type { ZipEntry } from '../types/download.js';
+import type { AudioTrack, Playlist, Segment } from '../types/playback.js';
 
 async function downloadSeg(url: string): Promise<Buffer> {
     const res = await fetch(url, {
@@ -34,7 +35,7 @@ async function fetchTrack(segments: Segment[], dest: string): Promise<string> {
     return dest;
 }
 
-// only search if are flac available mpd
+// look for available flac files
 export function getTrackPlaylist(playlists: Playlist[]): Playlist {
     const playlist = playlists
                         .filter((p) => p.attributes.CODECS.toLowerCase().includes('flac'))
@@ -57,7 +58,11 @@ export async function getAudioTrack(id: number): Promise<AudioTrack>{
     return track
 }
 
-async function downloadTrack(id: number, dir: string, onFile?: (file: ZipEntry) => void ): Promise<ZipEntry[]> {
+async function downloadTrack(
+    id: number,
+    dir: string,
+    onFile?: (file: ZipEntry) => void
+): Promise<ZipEntry[]> {
     const track = await getAudioTrack(id);
     const source = getTrackPlaylist(track.playlists);
     const dest = await fetchTrack(source.segments, path.join(dir, `${id}.mp4`));
