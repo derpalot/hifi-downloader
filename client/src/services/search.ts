@@ -24,8 +24,14 @@ export const search = async <K extends SearchKind>(
             throw new Error(`Unexpected error occured: (${res.status})`);
         }
     }
-    const data = (await res.json()) as SearchDataMap[K][];
-    return { header: searchRegistry[type], data };
+    const body = (await res.json());
+    console.log(body);
+    return {    header: searchRegistry[type],
+                data:   body.items,
+                limit:  body.limit,
+                offset: body.offset,
+                total:  body.totalNumberOfItems
+    };
 };
 
 export default search;

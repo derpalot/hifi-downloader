@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import { createPortal } from 'react-dom';
 import icon from '../assets/download.svg';
-import  StatusWindow from './status-window.js';
 import download from '../services/download.js';
-import type { Status } from '../types/search.js';
+import { type Status, StatusWindow } from '../windows/status-window.js';
 import type { DownloadType } from '../types/download.js';
 
 function DownloadButton({ type, id, title}: { type: DownloadType; id: number; title: string}) {
@@ -26,22 +25,22 @@ function DownloadButton({ type, id, title}: { type: DownloadType; id: number; ti
 
     return (
         <div>
-            <button onClick={handleDownload}>
+            <button onClick={handleDownload} className="cursor-pointer">
                 <img src={icon} alt="Download Button" />
             </button>
 
             { createPortal(
-                    <dialog open className="absolute top-1/2 left-1/2 z-10 w-3/4 -translate-x-1/2 -translate-y-1/2">
-                        {status !== null && 
-                            <StatusWindow
-                                type={status}
-                                message={message}
-                                onClose={() => setStatus(null)}
-                            >
-                            </StatusWindow>
-                        }
-                    </dialog>,
-                document.body)}
+                <dialog open className="absolute top-1/2 left-1/2 z-10 w-3/4 -translate-x-1/2 -translate-y-1/2">
+                    {status !== null && 
+                        <StatusWindow
+                            type={status}
+                            message={message}
+                            onClose={() => setStatus(null)}
+                        >
+                        </StatusWindow>
+                    }
+                </dialog>,
+            document.body)}
         </div>
     );
 }

@@ -1,37 +1,51 @@
-import type { SearchResults } from '../types/search.js';
+import { useSearchContext} from './search-context.js';
 import { Button, Table, TableBody, TableDataCell, TableHead, TableHeadCell, TableRow } from 'react95';
 
-type Props<T extends { id: number } > = SearchResults<T> & {
-    loadMore: () => void;
-    onSelect?: (item: T) => void;
-}
+function GenericTable() {
+    const { results, loadMore }= useSearchContext();
+                    //<TableRow
+                    //    key={item.id}
+                    //    onSelect={onSelect ? () => onSelect(item) : undefined}
+                    //>
+    // if item is album display tracks
+    // the album should contain all the track information already so just past it to
 
-function GenericTable<T extends { id: number }>(
-    {header, data, loadMore, onSelect}: Props<T>) {
+    // if item is artist display artist albums
+    // get the artist id and fetch and get the information and display it
+    
+
+    // on select for each row needs to be double click
+
     return (
         <div>
         <Table>
             <TableHead>
                 <TableRow>
-                {header.map((h) => <TableHeadCell>{h.label}</TableHeadCell>)}
+                {results.header.map((h) => <TableHeadCell>{h.label}</TableHeadCell>)}
                 </TableRow>
             </TableHead>
             <TableBody>
-                {data.map(item =>
+                {results.data.map(item =>
                     <TableRow
                         key={item.id}
-                        onSelect={onSelect ? () => onSelect(item) : undefined}
                     >
-                    {header.map(h => (
+                    {results.header.map(h => (
                         <TableDataCell>{h.render(item)}</TableDataCell>
                     ))}
                     </TableRow>
                 )}
             </TableBody>
         </Table>
-        <Button onClick = {loadMore} className="w-screen">
-            <span>Load More</span>
-        </Button>
+
+        { loadMore &&
+            <Button onClick = {loadMore} className="w-screen">
+                <span>Load More</span>
+            </Button>
+        }
+
+        { !loadMore &&
+            <p>No more search results.</p>
+        }
         </div>
     )
 }

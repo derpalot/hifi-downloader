@@ -3,6 +3,9 @@ import { artistHeaders, albumHeaders, trackHeaders } from '../components/headers
 import type { Artist, Album, Track } from './api.js';
 
 export type SearchResults<T extends { id : number}> = {
+    limit: number;
+    offset: number;
+    total: number;
     header: Header<T>[];
     data: T[];
 }
@@ -30,5 +33,3 @@ export const searchRegistry: SearchRegistry = {
     ALBUM: albumHeaders,
     TRACK: trackHeaders
 }; 
-
-export type Status = 'Loading' | 'Success' | 'Error';

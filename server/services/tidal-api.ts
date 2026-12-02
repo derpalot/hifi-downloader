@@ -69,17 +69,17 @@ export async function fetchArtist(id: number): Promise<Tidal.ArtistResponse> {
 
 // ----- Search Functions -----
 
-export async function searchTracks(query: string, limit: number, offset: number): Promise<Music.Track[]> {
+export async function searchTracks(query: string, limit: number, offset: number): Promise<Tidal.SearchResponse<Music.Track[]>> {
     const res = await tidalFetch<Tidal.SearchTrackResponse>(`/search/?s=${encodeURIComponent(query)}&limit=${limit}&offset=${offset}`);
-    return res.data.items;
+    return res.data;
 }
 
-export async function searchAlbums(query: string, limit: number, offset: number): Promise<Music.Album[]> {
+export async function searchAlbums(query: string, limit: number, offset: number): Promise<Tidal.SearchResponse<Music.Album[]>> {
     const res = await tidalFetch<Tidal.SearchAlbumResponse>(`/search/?al=${encodeURIComponent(query)}&limit=${limit}&offset=${offset}`);
-    return res.data.albums.items;
+    return res.data.albums;
 }
 
-export async function searchArtists(query: string, limit: number, offset: number): Promise<Music.Artist[]> {
+export async function searchArtists(query: string, limit: number, offset: number): Promise<Tidal.SearchResponse<Music.Artist[]>> {
     const res = await tidalFetch<Tidal.SearchArtistResponse>(`/search/?a=${encodeURIComponent(query)}&limit=${limit}&offset=${offset}`);
-    return res.data.artists.items;
+    return res.data.artists;
 }

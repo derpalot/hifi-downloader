@@ -9,7 +9,8 @@ const server = http.createServer(async (req, res) => {
     const url = new URL(req.url ?? '/', 'http://localhost');
     const params = url.searchParams;
     const pathname = url.pathname;
-    const match = pathname.match(/^\/download\/(TRACK|ALBUM)\/(\d+)$/);
+    const download = pathname.match(/^\/download\/(TRACK|ALBUM)\/(\d+)$/);
+    const artist = pathname.match(/^\/artist\/(\d+)$/);
 
     res.on('close', () => {
         console.log(`${req.method} ${req.url} ${res.statusCode}`);
@@ -33,11 +34,18 @@ const server = http.createServer(async (req, res) => {
         const type = params.get('type') as SearchType;
         handleSearch(res, search, type, limit, offset);
 
-    } else if (match) {
-        const id = Number(match[2]);
-        const type = match[1] as DownloadType;
+    } else if (download) {
+        const id = Number(download[2]);
+        const type = download[1] as DownloadType;
         if (req.method === 'HEAD') handleAvailable(res, type, id);
         else if (req.method === 'GET') handleDownload(res, type, id);
+
+    } else if (artist && req.method === 'GET') {
+        const search = params.get('q');
+        const limit = Number(params.get('limit'));
+        const offset = Number(params.get('offset'));
+        const type = params.get('type') as SearchType;
+        handleSearch(res, search, type, limit, offset);
 
     } else {
         res.statusCode = 404;
