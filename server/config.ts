@@ -7,6 +7,8 @@ const config = {
     port: Number(process.env.PORT ?? 3000),
     timeout: 10000,
     limit: 20,
+    formats: 'FLAC',
+    quality: 'LOSSLESS',
 } as const;
 
 export default config;

@@ -8,11 +8,17 @@ async function handleAvailable(
     id: number
 ): Promise<void> {
     try {
-        res.statusCode = (await getAvailable(type, id)) ? 200 : 404;
-    } catch {
+        const available = await getAvailable(type, id);
+
+        res.statusCode = available ? 200 : 404;
+        res.setHeader('Content-Type', 'application/json');
+        res.end(JSON.stringify({ available }));
+    } catch (err) {
+        console.error('handleAvailable failed:', err);
         res.statusCode = 500;
+        res.setHeader('Content-Type', 'application/json');
+        res.end(JSON.stringify({ error: 'Internal Server Error' }));
     }
-    res.end();
 }
 
 export default handleAvailable;

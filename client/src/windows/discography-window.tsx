@@ -1,0 +1,102 @@
+import { useEffect, useState } from 'react';
+import { Button, Table, Tab, Tabs, TabBody, Window, WindowHeader } from 'react95';
+import { PixelatedImage } from '../services/utils.js';
+import TracklistWindow from './tracklist-window.js';
+import GenericTable from '../components/generic-table.js';
+import { artistTracksHeader, artistAlbumsHeader } from '../components/headers.js';
+import { type Status, statusStyle } from '../components/status.js';
+import type { Album, Artist, Discography, Track } from '../types/api.js';
+    
+type tracklistProps = {
+    artist: Artist;
+    onClose: () => void;
+}
+
+function DiscographyWindow({ artist, onClose }: tracklistProps) {
+    const [status, setStatus] = useState<Status>('loading');
+    const [message, setMessage] = useState('loading...');
+    const [tab, setTab] = useState( { activeTab: 0 });
+    const [tracklist, setTracklist] = useState<Track[]>([]);
+    const [albumList, setAlbumList] = useState<Album[]>([]);
+    const [openAlbum, setOpenAlbum] = useState<Album | null>(null);
+
+    useEffect(() => {
+        async function load() {
+            try {
+                const data: Discography = await (await fetch(`/artist/${artist.id}`)).json();
+                setTracklist(data.tracks.map((item) => item));
+                console.log(data.albums);
+                setAlbumList(data.albums.items.map((item) => item));
+                setStatus('success');
+            } catch (err) {
+                setStatus('error');
+                setMessage(`Cannot load discogrpahy for ${artist.name}.`);
+            }
+        }
+        load();
+    }, []);
+
+    const handleChange = (value: number,) => {
+        setTab({ activeTab: value });
+    };
+
+    return (
+        <dialog open className="absolute top-1/2 left-1/2 z-10 w-3/4 -translate-x-1/2 -translate-y-1/2">
+            <Window className="w-full ">
+
+                <WindowHeader active className="flex items-center justify-between"> 
+                    <span>{artist.name}'s Discography</span>
+                    <Button onClick={onClose}>
+                        <span>X</span>
+                    </Button>
+                </WindowHeader>
+
+                <div className="flex">
+                    <PixelatedImage id={artist.picture} input={160} output={240}/>
+                    {artist.name}
+                </div>
+
+                {status !== 'success' ? (
+                    <Table>
+                        {statusStyle[status].icon} {message}
+                    </Table>
+                ) :
+                (
+                    <div>
+                    <Tabs value={tab.activeTab} onChange={handleChange}>
+                        <Tab value={0}>Albums</Tab>
+                        <Tab value={1}>Tracks</Tab>
+                    </Tabs>
+
+                    <div className="h-[50svh] overflow-y-auto">
+                        <TabBody>
+                            {tab.activeTab === 0 && (
+                                <GenericTable
+                                    header={artistAlbumsHeader}
+                                    data={albumList}
+                                    onSelect={(row) => setOpenAlbum(row as Album)}
+                                />
+                            )}
+
+                            {tab.activeTab === 1 && (
+                                <GenericTable
+                                    header={artistTracksHeader}
+                                    data={tracklist}
+                                />
+                            )}
+
+                        </TabBody>
+                    </div>
+                    </div>
+                )}
+
+            {openAlbum && (
+                <TracklistWindow album={openAlbum} onClose={() => setOpenAlbum(null)} />
+            )}
+                
+            </Window>
+        </dialog>
+    )
+}
+
+export default DiscographyWindow;

@@ -1,10 +1,8 @@
 import path from 'path';
 import config from '../config.js';
-import addMetadata from './ffmpeg-metadata.js';
 import { open } from 'fs/promises';
 import { parse } from 'mpd-parser';
 import { fetchTrackManifest } from './tidal-api.js';
-import type { ZipEntry } from '../types/download.js';
 import type { AudioTrack, Playlist, Segment } from '../types/playback.js';
 
 async function downloadSeg(url: string): Promise<Buffer> {
@@ -35,18 +33,22 @@ async function fetchTrack(segments: Segment[], dest: string): Promise<string> {
     return dest;
 }
 
-// look for available flac files
-export function getTrackPlaylist(playlists: Playlist[]): Playlist {
+function getTrackPlaylist(playlists: Playlist[]): Playlist {
     const playlist = playlists
-                        .filter((p) => p.attributes.CODECS.toLowerCase().includes('flac'))
+                        .filter((p) => p.attributes.CODECS.toUpperCase().includes(config.formats))
                         .sort((a,b) => a.attributes.BANDWIDTH - b.attributes.BANDWIDTH);
     const source = playlist[0];
     if (!source) throw new Error('No track playlist available');
     return source;
 }
 
-export async function getAudioTrack(id: number): Promise<AudioTrack>{
+async function getAudioTrack(id: number): Promise<AudioTrack>{
     const manifest = await fetchTrackManifest(id);
+
+    if (!manifest.attributes.formats.some(format => config.formats.includes(format))) {
+        throw new Error('The requested codec is not available.');
+    }
+
     const res = await fetch(manifest.attributes.uri, {
         signal: AbortSignal.timeout(config.timeout)
     });
@@ -61,16 +63,11 @@ export async function getAudioTrack(id: number): Promise<AudioTrack>{
 async function downloadTrack(
     id: number,
     dir: string,
-    onFile?: (file: ZipEntry) => void
-): Promise<ZipEntry[]> {
+): Promise<string> {
     const track = await getAudioTrack(id);
     const source = getTrackPlaylist(track.playlists);
     const dest = await fetchTrack(source.segments, path.join(dir, `${id}.mp4`));
-    const result = await addMetadata(dest, id, dir);
-    for (const item of result) {
-        onFile?.({source: item.source,  archivePath: item.archivePath});
-    }
-    return result;
+    return dest;
 }
 
 export default downloadTrack;

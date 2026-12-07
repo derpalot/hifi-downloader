@@ -8,6 +8,8 @@ export default defineConfig({
         proxy: {
             '/download': 'http://localhost:3000',
             '/search': 'http://localhost:3000',
+            '/album': 'http://localhost:3000',
+            '/artist': 'http://localhost:3000',
         }
     },
     plugins: [react(), tailwindcss()],

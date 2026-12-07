@@ -21,13 +21,6 @@ async function tidalFetch<T>(path: string): Promise<T> {
     return response.json();
 }
 
-// ----- Connection -----
-
-export async function testConnection(): Promise<string> {
-    await tidalFetch<Response>('/');
-    return config.tidalAPI;
-}
-
 // ----- Getters -----
 
 export async function fetchTrackInfo(id: number): Promise<Music.Track> {

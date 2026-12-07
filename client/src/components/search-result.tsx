@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import search from '../services/search.js';
-import { SearchContext } from './search-context.js';
-import { type Status, StatusWindow } from '../windows/status-window.js';
+import { type Status } from '../components/status.js';
+import { StatusWindow } from '../windows/status-window.js';
 import ResultWindow from '../windows/result-window.js';
 import type { SearchDataMap, SearchKind, SearchResults } from '../types/search.js';
 
@@ -51,12 +51,13 @@ function SearchResult({query, type, onClose}: SearchResultsProps) {
         : undefined;
 
     return (
-        <SearchContext value={{results, loadMore}}>
-            <ResultWindow
-                query={query}
-                onClose={onClose}
-            />
-        </SearchContext>
+        <ResultWindow
+            type={type}
+            results={results}
+            query={query}
+            onClose={onClose}
+            loadMore={loadMore}
+        />
     );
 }
 

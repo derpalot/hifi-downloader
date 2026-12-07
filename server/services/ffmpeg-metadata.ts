@@ -40,14 +40,14 @@ function remuxAudio(track: Video): void {
     track.setAudioCodec('copy')
 }
 
-function tagAudio(track: Video, info: Track): void {
+function tagAudio(track: Video, info: Track, release?: string): void {
     const artists = info.artists.map((a) => a.name).join('\\\\');
-    const [ release ] = info.streamStartDate.split('T');
+    const date = release ?? info.streamStartDate.split('T'); 
     track
         .setMetadata({
             title:          `${info.title}`,
             album:          `${info.album.title}`,
-            date:           `${release}`,
+            date:           `${date}`,
             artist:         `${artists}`,
             album_artist:   `${info.artist.name}`,
             disc:           `${info.volumeNumber}`,
@@ -58,7 +58,8 @@ function tagAudio(track: Video, info: Track): void {
 async function addMetadata(
     source: string,
     id: number, 
-    dir: string
+    dir: string,
+    date?: string,
 ): Promise<ZipEntry[]> {
     const res: ZipEntry[] = [];
     const dest = path.join(dir, `${id}.flac`);
@@ -69,7 +70,7 @@ async function addMetadata(
     const title = sanitize(info.title);
         
     remuxAudio(track); 
-    tagAudio(track, info);
+    tagAudio(track, info, date);
     embedCover(track, coverFile);
     await track.save(dest);
 

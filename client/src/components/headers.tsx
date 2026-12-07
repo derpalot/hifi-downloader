@@ -1,25 +1,44 @@
 import DownloadButton from '../components/download-button.js';
-import { coverUrl, formatDuration, PixelatedImage } from '../services/utils.js';
-import type { Artist, Album, Track } from '../types/api.js';
+import { formatDuration, PixelatedImage, getTrackArtists } from '../services/utils.js';
 import type { Header } from '../types/search.js';
+import type { Artist, Album, Track } from '../types/api.js';
 
 export const artistHeaders: Header<Artist>[] = [
-    { key: 'picture', label: 'Artwork', render: a => <PixelatedImage src={coverUrl(a.picture, 160)}/>},
-    { key: 'name', label: 'Artist', render: a => a.name },
+    { label: 'Artwork',     render: a => <PixelatedImage id={a.picture} input={160}/>},
+    { label: 'Artist',      render: a => a.name },
 ];
 
 export const albumHeaders: Header<Album>[] = [
-    { key: 'cover', label: 'Artwork', render: a => <PixelatedImage src={coverUrl(a.cover, 80)}/>},
-    { key: 'title', label: 'Title', render: a => a.title},
-    { key: 'artist', label: 'Artist', render: a => a.artists[0].name},
-    { key: 'releaseDate', label: 'Year', render: a => a.releaseDate},
-    { key: 'id', label: 'Download', render: a => <DownloadButton type='ALBUM' id={a.id} title={a.title}/>},
+    { label: 'Artwork',     render: a => <PixelatedImage id={a.cover} input={80}/>},
+    { label: 'Title',       render: a => a.title},
+    { label: 'Artist',      render: a => a.artists[0].name},
+    { label: 'Year',        render: a => a.releaseDate},
+    { label: 'Download',    render: a => <DownloadButton type='ALBUM' id={a.id} title={a.title}/>},
+]
+
+export const artistAlbumsHeader: Header<Album>[] = [
+    { label: 'Artwork',     render: a => <PixelatedImage id={a.cover} input={80}/>},
+    { label: 'Title',       render: a => a.title},
+    { label: 'Year',        render: a => a.releaseDate},
+    { label: 'Download',    render: a => <DownloadButton type="ALBUM" id={a.id} title={a.title} /> },
 ]
 
 export const trackHeaders: Header<Track>[] = [
-    { key: 'album', label: 'Artwork', render: a => <PixelatedImage src={coverUrl(a.album.cover, 80)}/>},
-    { key: 'title', label: 'Title', render: a => a.title},
-    { key: 'artist', label: 'Artist', render: a => a.artist.name},
-    { key: 'duration', label: 'Duration', render: a => formatDuration(a.duration)},
-    { key: 'id', label: 'Download', render: a => <DownloadButton type='TRACK' id={a.id} title={a.title}/>},
+    { label: 'Artwork',     render: a => <PixelatedImage id={a.album.cover} input={80}/>},
+    { label: 'Title',       render: a => a.title},
+    { label: 'Artists',     render: a => a.artist.name},
+    { label: 'Duration',    render: a => formatDuration(a.duration)},
+    { label: 'Download',    render: a => <DownloadButton type='TRACK' id={a.id} title={a.title}/>},
+]
+
+export const artistTracksHeader: Header<Track>[] = [
+    { label: 'Title',       render: a => a.title },
+    { label: 'Artists',     render: a => getTrackArtists(a.artists) },
+    { label: 'Duration',    render: a => formatDuration(a.duration) },
+    { label: 'Download',    render: a => <DownloadButton type="TRACK" id={a.id} title={a.title} /> },
+]
+
+export const albumTracksHeader: Header<Track>[] = [
+    { label: '#',           render: (t) => t.trackNumber },
+    ...artistTracksHeader, 
 ]

@@ -25,8 +25,7 @@ export const search = async <K extends SearchKind>(
         }
     }
     const body = (await res.json());
-    console.log(body);
-    return {    header: searchRegistry[type],
+    return {    header: searchRegistry[type].headers,
                 data:   body.items,
                 limit:  body.limit,
                 offset: body.offset,

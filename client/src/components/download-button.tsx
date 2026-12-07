@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { createPortal } from 'react-dom';
 import icon from '../assets/download.svg';
 import download from '../services/download.js';
-import { type Status, StatusWindow } from '../windows/status-window.js';
+import { StatusWindow } from '../windows/status-window.js';
+import type { Status } from '../components/status.js';
 import type { DownloadType } from '../types/download.js';
 
 function DownloadButton({ type, id, title}: { type: DownloadType; id: number; title: string}) {

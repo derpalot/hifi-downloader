@@ -1,9 +1,9 @@
 import path from 'path';
-import downloadTrack from './track-downloader.js';
+import assembleTrack from './assemble-track.js';
 import { fetchAlbum } from './tidal-api.js';
 import type { ZipEntry } from '../types/download.js';
 
-async function downloadAlbum(
+async function assembleAlbum(
     id: number,
     dir: string,
     onFile: (file:ZipEntry) => void
@@ -15,7 +15,7 @@ async function downloadAlbum(
             if (album.numberOfVolumes > 1) {
                 zipPath += `Disc ${track.volumeNumber}/`
             }
-            for (const file of await downloadTrack(track.id, dir)) {
+            for (const file of await assembleTrack(track.id, dir, album.releaseDate)) {
                 file.archivePath = zipPath + `${String(track.trackNumber).padStart(2, '0')}. ` 
                                             + path.basename(file.archivePath) 
                 onFile({source: file.source,  archivePath: file.archivePath});
@@ -26,4 +26,4 @@ async function downloadAlbum(
     }
 }
 
-export default downloadAlbum;
+export default assembleAlbum;

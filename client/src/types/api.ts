@@ -25,6 +25,12 @@ export type Artist = {
     picture: string;
 }
 
+export type Discography = {
+    version: string;
+    albums: { items: Album[]; };
+    tracks: Track[];
+}
+
 export type Album = {
     id: number;
     title: string;

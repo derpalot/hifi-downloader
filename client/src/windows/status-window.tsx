@@ -1,20 +1,11 @@
-import warning from '../assets/warning.svg';
-import success from '../assets/success.svg';
-import { Button, Hourglass, Window, WindowHeader, WindowContent } from 'react95';
-
-export type Status = 'loading' | 'success' | 'error';
+import { Button, Window, WindowHeader, WindowContent } from 'react95';
+import { type Status, statusStyle } from '../components/status.js';
 
 interface StatusProp {
     type: Status;
     message: string;
     onClose?: () => void;
 }
-
-const statusStyle = {
-  success: { title: "Success",  closeable: true,    icon: <img src={success} alt='success icon'/>},
-  error:   { title: "Error",    closeable: true,    icon: <img src={warning} alt='warning icon'/>},
-  loading: { title: "Loading",  closeable: false,   icon: <Hourglass/>},
-};
 
 export function StatusWindow({type, message, onClose}: StatusProp) {
     const style = statusStyle[type];
