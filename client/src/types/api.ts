@@ -38,6 +38,7 @@ export type Album = {
     numberOfTracks: number;
     numberOfVolumes: number;
     releaseDate: string;
+    audioQuality: string;
     artist: Artist;
     artists: Artist[];
     items: AlbumItem[];

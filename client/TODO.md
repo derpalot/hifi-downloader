@@ -3,13 +3,14 @@ TODO
 - [ ] tidy up app.tsx and separate it into components
 - [ ] z-index raise with each new window opened
 - [ ] only one window can be active at any time
-- [ ] maybe only display wwhen the audioQuality is lossless and not below
-- [ ] make headers unclickable but maintain the same look
+- [ ] check the onselect on registry if variable
 
 WIP
 - [ ] onhover over row make title underline
+- [ ] maybe only display wwhen the audioQuality is lossless and not below
 
 DONE
+- [X] make headers unclickable but maintain the same look
 - [X] album onselect expand into tracks from album
 - [X] artist onselect expand into albums from artist
 - [X] loading

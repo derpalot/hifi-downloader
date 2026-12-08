@@ -1,31 +1,58 @@
+import { useState } from 'react';
+import { Button, Window, WindowHeader } from 'react95';
 import GenericTable from '../components/generic-table.js';
-import { Button, ScrollView, Window, WindowHeader } from 'react95';
+import TracklistWindow from '../windows/tracklist-window.js';
+import DiscographyWindow from '../windows/discography-window.js';
+import type { Album, Artist } from '../types/api.js';
+import type { SearchResults, SearchDataMap, SearchKind } from '../types/search.js';
 
 type ResultWindowProps = {
+    type: SearchKind;
+    results: SearchResults<SearchDataMap[SearchKind]>;
     query: string;
     onClose: () => void;
     loadMore?: () => void;
 }
 
-function ResultWindow(
-    {query, onClose}: ResultWindowProps) {
+function ResultWindow({type, results, query, onClose, loadMore }: ResultWindowProps) {
+    const [openAlbum, setOpenAlbum] = useState<Album | null>(null);
+    const [openArtist, setOpenArtist] = useState<Artist | null>(null);
+
+    function handleSelect(row: SearchDataMap[SearchKind]) {
+        if (type === 'ALBUM') setOpenAlbum(row as Album);
+        if (type === 'ARTIST') setOpenArtist(row as Artist);
+    }
 
     return (
-        <dialog open className="absolute top-1/2 left-1/2 z-10 w-3/4 -translate-x-1/2 -translate-y-1/2">
-            <Window className="w-full ">
-                <ScrollView>
-                <WindowHeader active className="flex items-center justify-between"> 
-                    <span>Search results for "{query}"</span>
-                    <Button onClick={onClose}>
-                        <span>X</span>
-                    </Button>
-                </WindowHeader> 
-                <div className="h-[80svh] overflow-y-auto">
-                <GenericTable/>
-                </div>
-                </ScrollView>
-            </Window>
-        </dialog>
+        <div>
+            <dialog open className="absolute top-1/2 left-1/2 z-10 w-3/4 -translate-x-1/2 -translate-y-1/2">
+                <Window className="w-full ">
+                    <WindowHeader active className="flex items-center justify-between"> 
+                        <span>Search results for "{query}"</span>
+                        <Button onClick={onClose}>
+                            <span>X</span>
+                        </Button>
+                    </WindowHeader> 
+                    <div className="h-[80svh] overflow-y-auto">
+                        <GenericTable
+                            header={results.header}
+                            data={results.data}
+                            loadMore={loadMore}
+                            onSelect={type === 'TRACK' ? undefined : handleSelect}
+                        />
+                    </div>
+                </Window>
+            </dialog>
+                
+            {openAlbum && (
+                <TracklistWindow album={openAlbum} onClose={() => setOpenAlbum(null)} />
+            )}
+            
+            {openArtist && (
+                <DiscographyWindow artist={openArtist} onClose={() => setOpenArtist(null)} />
+            )}
+
+        </div>
     )
 }
 

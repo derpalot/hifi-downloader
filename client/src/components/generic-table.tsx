@@ -16,7 +16,7 @@ function GenericTable<T extends { id: number }>(
         <div>
             <Table>
                 <TableHead className="sticky top-0">
-                    <TableRow>
+                    <TableRow className="pointer-events-none">
                         {header.map((h) => <TableHeadCell>{h.label}</TableHeadCell>)}
                     </TableRow>
                 </TableHead>

@@ -11,7 +11,6 @@ export type SearchResults<T extends { id : number}> = {
 }
 
 export type Header<T> = {
-    key: keyof T & string;          
     label: string;
     render: (row: T) => ReactNode;
 }
@@ -25,11 +24,14 @@ export type SearchDataMap = {
 export type SearchKind = keyof SearchDataMap;
 
 type SearchRegistry = {
-    [K in SearchKind]: Header<SearchDataMap[K]>[];
+    [K in SearchKind]: {
+        headers: Header<SearchDataMap[K]>[];
+        onSelect?: (row: SearchDataMap[K]) => void;
+    }
 };
 
 export const searchRegistry: SearchRegistry = {
-    ARTIST: artistHeaders,
-    ALBUM: albumHeaders,
-    TRACK: trackHeaders
-}; 
+    ARTIST: { headers: artistHeaders},
+    ALBUM:  { headers: albumHeaders},
+    TRACK:  { headers: trackHeaders },
+};

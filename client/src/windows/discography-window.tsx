@@ -25,8 +25,8 @@ function DiscographyWindow({ artist, onClose }: tracklistProps) {
             try {
                 const data: Discography = await (await fetch(`/artist/${artist.id}`)).json();
                 setTracklist(data.tracks.map((item) => item));
-                console.log(data.albums);
-                setAlbumList(data.albums.items.map((item) => item));
+                const albums = data.albums.items.map((item) => item)
+                setAlbumList(albums);
                 setStatus('success');
             } catch (err) {
                 setStatus('error');
@@ -56,6 +56,11 @@ function DiscographyWindow({ artist, onClose }: tracklistProps) {
                     {artist.name}
                 </div>
 
+                <Tabs value={tab.activeTab} onChange={handleChange}>
+                    <Tab value={0}>Albums</Tab>
+                    <Tab value={1}>Tracks</Tab>
+                </Tabs>
+
                 {status !== 'success' ? (
                     <Table>
                         {statusStyle[status].icon} {message}
@@ -63,13 +68,8 @@ function DiscographyWindow({ artist, onClose }: tracklistProps) {
                 ) :
                 (
                     <div>
-                    <Tabs value={tab.activeTab} onChange={handleChange}>
-                        <Tab value={0}>Albums</Tab>
-                        <Tab value={1}>Tracks</Tab>
-                    </Tabs>
-
-                    <div className="h-[50svh] overflow-y-auto">
                         <TabBody>
+                            <div className="h-[50svh] overflow-y-auto">
                             {tab.activeTab === 0 && (
                                 <GenericTable
                                     header={artistAlbumsHeader}
@@ -85,8 +85,8 @@ function DiscographyWindow({ artist, onClose }: tracklistProps) {
                                 />
                             )}
 
+                            </div>
                         </TabBody>
-                    </div>
                     </div>
                 )}
 
