@@ -1,7 +1,7 @@
 import http from 'http';
 import config from './config.js';
 import { fetchAlbum, fetchArtist } from './services/tidal-api.js';
-import handleAvailable from './handlers/available.js';
+import { precheck } from './handlers/precheck.js';
 import { type SearchType, handleSearch } from './handlers/search.js';
 import { type DownloadType, handleDownload} from './handlers/download.js';
 
@@ -35,8 +35,8 @@ const server = http.createServer(async (req, res) => {
     } else if (download) {
         const id = Number(download[2]);
         const type = download[1] as DownloadType;
-        if (req.method === 'HEAD') handleAvailable(res, type, id);
-        else if (req.method === 'GET') handleDownload(res, type, id);
+        if (req.method == 'HEAD') precheck(res, type, id);
+        else if (req.method == 'GET') handleDownload(res, type, id);
 
     } else if (artist && req.method === 'GET') {
         const id = Number(artist[1]);
@@ -61,9 +61,8 @@ const server = http.createServer(async (req, res) => {
         }
 
     } else {
-        res.statusCode = 404;
-        res.setHeader('Content-Type', 'application/json');
-        res.end({ error: 'Page Not Found'});
+        res.writeHead(404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ err: 'Not found' }));
     }
 });
 

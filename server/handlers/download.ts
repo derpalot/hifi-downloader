@@ -2,9 +2,10 @@ import http from 'http';
 import path from 'path';
 import { ZipFile } from 'yazl';
 import { tmpdir } from 'os';
-import { pipeline } from 'stream';
+import { pipeline } from 'stream/promises';
 import { mkdtemp, rm } from 'fs/promises';
-import { getTitle, getReleaseDate } from '../services/utils.js';
+import { fetchInfo } from './precheck.js';
+import { fetchAlbum } from '../services/tidal-api.js';
 import assembleAlbum from '../services/assemble-album.js';
 import assembleTrack from '../services/assemble-track.js';
 import type { ZipEntry } from '../types/download.js';
@@ -16,47 +17,44 @@ export async function handleDownload(
     type: DownloadType, 
     id: number
 ): Promise<void> {
-    let title;
-    try {
-        title = await getTitle(type, id);
-    } catch (err) {
-        console.error('Cannot get title of id', id, err);
-        res.writeHead(400, {'Content-Type': 'application/json'});
-        res.end(JSON.stringify({err: 'Invalid Id'}));
-        return;
-    }
-
-    const tmp = await mkdtemp(path.join(tmpdir(), 'tidal-dl-')); 
-    const cleanup = () => void rm(tmp, { recursive: true, force: true }).catch(() => {});
-    res.once('close', cleanup);
-
-    res.writeHead(200, {
-        'Content-Type': 'application/zip',
-        'Content-Disposition': `attachment; filename*=UTF-8''${encodeURIComponent(title)}.zip`,
-    });
-    res.flushHeaders();
-
-    const zip = new ZipFile();
-
-    pipeline(zip.outputStream, res, (err) => {
-        if (err) console.error('Download stream failed:', err);
-    });
+    const ac = new AbortController();
+    const tmp = await mkdtemp(path.join(tmpdir(), 'tidal-dl-'));
+    res.once('close', () => { if (!res.writableFinished) ac.abort(); });
 
     try {
+        if (ac.signal.aborted) return;
+        
+        const info = await fetchInfo(type, id);
+
+        res.writeHead(200, {
+            'Content-Type': 'application/zip',
+            'Content-Disposition': `attachment; filename*=UTF-8''${encodeURIComponent(info.title)}.zip`,
+        });
+
+        res.flushHeaders();
+
+        const zip = new ZipFile();
+        zip.on('error', err => { console.error('Zip failed:', err); ac.abort(); });
+        const sent = pipeline(zip.outputStream, res, { signal: ac.signal });
+
         const onFile = (file: ZipEntry) => {
-            zip.addFile(file.source , file.archivePath, {compress: false});
+            if (!ac.signal.aborted) zip.addFile(file.source, file.archivePath, { compress: false });
         };
 
-        if (type == 'ALBUM') {
-            await assembleAlbum(id, tmp, onFile);
-        } else if (type == 'TRACK') {
-            const date = await getReleaseDate(id);
-            await assembleTrack(id, tmp, date, onFile);
-        } else {
-            throw new Error('Invalide Download Type');
+        const assembled = (async () => {
+            if (type === 'ALBUM') {
+                await assembleAlbum(id, tmp, onFile);
+            } else if (type === 'TRACK') {
+                const date = 'album' in info ? (await fetchAlbum(info.album.id)).releaseDate : info.releaseDate;
+                await assembleTrack(id, tmp, date, onFile);
+            }
+            zip.end();
+        })().catch(err => { ac.abort(); throw err; });
+
+        for (const r of await Promise.allSettled([assembled, sent])) {
+            if (r.status === 'rejected') console.error('Download failed:', r.reason);
         }
-        zip.end();
-    } catch {
-        res.destroy();
+    } finally {
+        await rm(tmp, { recursive: true, force: true }).catch(console.error);
     }
 }
