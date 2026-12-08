@@ -36,7 +36,7 @@ function ResultWindow({type, results, query, onClose, loadMore }: ResultWindowPr
                     <div className="h-[80svh] overflow-y-auto">
                         <GenericTable
                             header={results.header}
-                            data={results.data}
+                            items={results.items}
                             loadMore={loadMore}
                             onSelect={type === 'TRACK' ? undefined : handleSelect}
                         />

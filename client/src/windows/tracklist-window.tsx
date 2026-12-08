@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Button, Table, Window, WindowHeader } from 'react95';
 import { PixelatedImage } from '../services/utils.js';
 import DownloadButton from '../components/download-button.js';
+import Explicit from '../components/explicit-badge.js';
 import GenericTable from '../components/generic-table.js';
 import { albumTracksHeader } from '../components/headers.js';
 import { type Status, statusStyle } from '../components/status.js';
@@ -44,6 +45,7 @@ function TracklistWindow({ album, onClose }: tracklistProps) {
                 <div className="flex">
                     <PixelatedImage id={album.cover} input={160} output={240}/>
                     {album.title} {album.artists[0].name}
+                    {album.explicit && <Explicit/>}
                     <DownloadButton type='ALBUM' id={album.id} title={album.title}/>
                 </div>
 
@@ -56,13 +58,10 @@ function TracklistWindow({ album, onClose }: tracklistProps) {
                     <div className="h-[50svh] overflow-y-auto">
                         <GenericTable
                             header={albumTracksHeader}
-                            data={tracklist}
+                            items={tracklist}
                         />
                     </div>
                 )}
-
-
-                
             </Window>
         </dialog>
     )

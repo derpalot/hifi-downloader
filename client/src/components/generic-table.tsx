@@ -3,15 +3,14 @@ import { Button, Table, TableBody, TableDataCell, TableHead, TableHeadCell, Tabl
 
 type GenericTableProps<T extends { id: number }> = {
     header: Header<T>[];
-    data: T[];
+    items: T[];
     loadMore?: () => void;
     onSelect?: (row: T) => void;
 };
 
 function GenericTable<T extends { id: number }>(
-    { header, data, loadMore, onSelect }: GenericTableProps<T>
+    { header, items, loadMore, onSelect }: GenericTableProps<T>
 ) {
-
     return (
         <div>
             <Table>
@@ -21,7 +20,7 @@ function GenericTable<T extends { id: number }>(
                     </TableRow>
                 </TableHead>
                 <TableBody>
-                    {data.map(item =>
+                    {items.map(item =>
                         <TableRow
                             key={item.id}
                             onDoubleClick={onSelect && (() => onSelect(item))}

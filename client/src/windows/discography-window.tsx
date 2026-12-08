@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Button, Table, Tab, Tabs, TabBody, Window, WindowHeader } from 'react95';
 import { PixelatedImage } from '../services/utils.js';
+import { config } from '../config.js';
 import TracklistWindow from './tracklist-window.js';
 import GenericTable from '../components/generic-table.js';
 import { artistTracksHeader, artistAlbumsHeader } from '../components/headers.js';
@@ -24,9 +25,10 @@ function DiscographyWindow({ artist, onClose }: tracklistProps) {
         async function load() {
             try {
                 const data: Discography = await (await fetch(`/artist/${artist.id}`)).json();
-                setTracklist(data.tracks.map((item) => item));
-                const albums = data.albums.items.map((item) => item)
-                setAlbumList(albums);
+                const tracks = data.tracks.map((item) => item);
+                setTracklist(tracks.filter((track) => track.audioQuality === config.preferredQuality));
+                const albums = data.albums.items.map((item) => item);
+                setAlbumList(albums.filter((album) => album.audioQuality === config.preferredQuality));
                 setStatus('success');
             } catch (err) {
                 setStatus('error');
@@ -73,7 +75,7 @@ function DiscographyWindow({ artist, onClose }: tracklistProps) {
                             {tab.activeTab === 0 && (
                                 <GenericTable
                                     header={artistAlbumsHeader}
-                                    data={albumList}
+                                    items={albumList}
                                     onSelect={(row) => setOpenAlbum(row as Album)}
                                 />
                             )}
@@ -81,7 +83,7 @@ function DiscographyWindow({ artist, onClose }: tracklistProps) {
                             {tab.activeTab === 1 && (
                                 <GenericTable
                                     header={artistTracksHeader}
-                                    data={tracklist}
+                                    items={tracklist}
                                 />
                             )}
 

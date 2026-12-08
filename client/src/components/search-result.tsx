@@ -27,7 +27,7 @@ function SearchResult({query, type, onClose}: SearchResultsProps) {
 
                 setResults(prev => {
                     if (!prev || offset === 0) return info;
-                    return { ...info, data: [...prev.data, ...info.data] };
+                    return { ...info, items: [...prev.items, ...info.items] };
                 });
             } catch {
                 setStatus('error');
@@ -46,8 +46,8 @@ function SearchResult({query, type, onClose}: SearchResultsProps) {
         )
     }
 
-    const loadMore = results.data.length < results.total 
-        ? () => setOffset(results.data.length) 
+    const loadMore = results.items.length < results.total 
+        ? () => setOffset(results.items.length) 
         : undefined;
 
     return (

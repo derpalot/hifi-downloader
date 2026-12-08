@@ -7,7 +7,7 @@ export type SearchResults<T extends { id : number}> = {
     offset: number;
     total: number;
     header: Header<T>[];
-    data: T[];
+    items: T[];
 }
 
 export type Header<T> = {

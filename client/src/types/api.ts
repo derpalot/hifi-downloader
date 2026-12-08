@@ -1,3 +1,5 @@
+export type AudioQuality = 'LOW' | 'HIGH' | 'LOSSLESS' | 'HI_RES_LOSSLESS'; 
+
 export type AlbumItem = {
     item: Track;
     type: string;
@@ -39,6 +41,7 @@ export type Album = {
     numberOfVolumes: number;
     releaseDate: string;
     audioQuality: string;
+    explicit: boolean;
     artist: Artist;
     artists: Artist[];
     items: AlbumItem[];

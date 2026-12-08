@@ -24,6 +24,7 @@ export interface Album extends AlbumSummary {
     numberOfVolumes: number;
     releaseDate: string;
     audioQuality: string;
+    explicit: boolean;
     artist: Artist;
     artists: Artist[];
     items: AlbumItem[];
