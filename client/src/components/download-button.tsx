@@ -23,11 +23,12 @@ function DownloadButton({ type, id, title}: { type: DownloadType; id: number; ti
             download(type, id);
         }
     };
+    //<img src={icon} alt="Download Button" className="hover:[filter:invert(35%)_sepia(90%)_saturate(2000%)_hue-rotate(200deg)]"/>
 
     return (
         <div>
             <button onClick={handleDownload} className="cursor-pointer">
-                <img src={icon} alt="Download Button" />
+                <img src={icon} alt="Download Button" className="hover:[filter:saturate(300%)]"/>
             </button>
 
             { createPortal(

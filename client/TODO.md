@@ -5,9 +5,9 @@ TODO
 - [ ] only one window can be active at any time
 
 WIP
-- [ ] onhover over row make title underline
 
 DONE
+- [X] cursor pointer on albums and artist
 - [X] maybe only display wwhen the audioQuality is lossless and not below
 - [X] track and album explicit badges
 - [X] make headers unclickable but maintain the same look

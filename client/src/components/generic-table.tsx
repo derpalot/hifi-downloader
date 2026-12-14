@@ -16,7 +16,7 @@ function GenericTable<T extends { id: number }>(
             <Table>
                 <TableHead className="sticky top-0">
                     <TableRow className="pointer-events-none">
-                        {header.map((h) => <TableHeadCell>{h.label}</TableHeadCell>)}
+                        {header.map((h) => <TableHeadCell style={{ textAlign: 'center' }}>{h.label}</TableHeadCell>)}
                     </TableRow>
                 </TableHead>
                 <TableBody>
@@ -24,10 +24,11 @@ function GenericTable<T extends { id: number }>(
                         <TableRow
                             key={item.id}
                             onDoubleClick={onSelect && (() => onSelect(item))}
+                            className={onSelect ? 'cursor-pointer': 'pointer-events:none'}
                         >
 
                         {header.map(h => (
-                            <TableDataCell>{h.render(item)}</TableDataCell>
+                            <TableDataCell style={{ textAlign: 'center' }}>{h.render(item)}</TableDataCell>
                         ))}
                         </TableRow>
                     )}
