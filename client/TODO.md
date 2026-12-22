@@ -1,12 +1,12 @@
 TODO 
-- [ ] styling
-- [ ] tidy up app.tsx and separate it into components
 - [ ] z-index raise with each new window opened
 - [ ] only one window can be active at any time
 
 WIP
+- [ ] tidy up app.tsx and separate it into components
 
 DONE
+- [X] styling
 - [X] cursor pointer on albums and artist
 - [X] maybe only display wwhen the audioQuality is lossless and not below
 - [X] track and album explicit badges

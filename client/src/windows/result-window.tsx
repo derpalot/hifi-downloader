@@ -25,7 +25,7 @@ function ResultWindow({type, results, query, onClose, loadMore }: ResultWindowPr
 
     return (
         <div>
-            <dialog open className="absolute top-1/2 left-1/2 z-10 w-3/4 -translate-x-1/2 -translate-y-1/2">
+            <dialog open className="absolute max-h-[90svh] top-1/2 left-1/2 z-10 w-3/4 -translate-x-1/2 -translate-y-1/2">
                 <Window className="w-full ">
                     <WindowHeader active className="flex items-center justify-between"> 
                         <span>Search results for "{query}"</span>
@@ -33,7 +33,7 @@ function ResultWindow({type, results, query, onClose, loadMore }: ResultWindowPr
                             <span>X</span>
                         </Button>
                     </WindowHeader> 
-                    <div className="h-[80svh] overflow-y-auto">
+                    <div className="max-h-[80svh] overflow-y-auto">
                         <GenericTable
                             header={results.header}
                             items={results.items}

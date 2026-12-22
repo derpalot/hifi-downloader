@@ -43,7 +43,7 @@ function DiscographyWindow({ artist, onClose }: tracklistProps) {
     };
 
     return (
-        <dialog open className="absolute top-1/2 left-1/2 z-10 w-3/4 -translate-x-1/2 -translate-y-1/2">
+        <dialog open className="absolute max-h-[100svh] top-1/2 left-1/2 z-10 w-3/4 -translate-x-1/2 -translate-y-1/2">
             <Window className="w-full ">
 
                 <WindowHeader active className="flex items-center justify-between"> 
@@ -53,9 +53,9 @@ function DiscographyWindow({ artist, onClose }: tracklistProps) {
                     </Button>
                 </WindowHeader>
 
-                <div className="flex">
+                <div className="flex !p-3">
                     <PixelatedImage id={artist.picture} input={160} output={240}/>
-                    {artist.name}
+                    <span className="flex flex-col justify-center !font-bold !pl-3 !text-4xl">{artist.name}</span>
                 </div>
 
                 <Tabs value={tab.activeTab} onChange={handleChange}>
@@ -64,14 +64,14 @@ function DiscographyWindow({ artist, onClose }: tracklistProps) {
                 </Tabs>
 
                 {status !== 'success' ? (
-                    <Table>
-                        {statusStyle[status].icon} {message}
-                    </Table>
+                    <div className="flex h-[10svh] w-full items-center justify-center text-center">
+                        <span>{statusStyle[status].icon} {message}</span>
+                    </div>
                 ) :
                 (
                     <div>
                         <TabBody>
-                            <div className="h-[50svh] overflow-y-auto">
+                            <div className="max-h-[45svh] overflow-y-auto">
                             {tab.activeTab === 0 && (
                                 <GenericTable
                                     header={artistAlbumsHeader}

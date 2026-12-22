@@ -23,7 +23,6 @@ function DownloadButton({ type, id, title}: { type: DownloadType; id: number; ti
             download(type, id);
         }
     };
-    //<img src={icon} alt="Download Button" className="hover:[filter:invert(35%)_sepia(90%)_saturate(2000%)_hue-rotate(200deg)]"/>
 
     return (
         <div>
@@ -32,7 +31,7 @@ function DownloadButton({ type, id, title}: { type: DownloadType; id: number; ti
             </button>
 
             { createPortal(
-                <dialog open className="absolute top-1/2 left-1/2 z-10 w-3/4 -translate-x-1/2 -translate-y-1/2">
+                <dialog open className="absolute top-1/2 left-1/2 z-10 w-600 -translate-x-1/2 -translate-y-1/2">
                     {status !== null && 
                         <StatusWindow
                             type={status}

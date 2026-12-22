@@ -31,7 +31,7 @@ export function PixelatedImage({id, input = 80, output = input}: {id: string, in
             canvas.width = img.width;
             canvas.height = img.height;
 
-            const scale = Math.max(0.01, 1 - 0.7);
+            const scale = Math.max(0.01, 1 - 0.78);
             const w = Math.max(1, Math.round(img.width * scale));
             const h = Math.max(1, Math.round(img.height * scale));
 
@@ -40,5 +40,5 @@ export function PixelatedImage({id, input = 80, output = input}: {id: string, in
             ctx.drawImage(canvas, 0, 0, w, h, 0, 0, img.width, img.height);
         };
     };
-    return <canvas ref={draw} style={{width: output, height: output}} />;
+    return <canvas ref={draw} style={{width: output, height: output}}/>;
 }

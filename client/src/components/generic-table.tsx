@@ -16,7 +16,7 @@ function GenericTable<T extends { id: number }>(
             <Table>
                 <TableHead className="sticky top-0">
                     <TableRow className="pointer-events-none">
-                        {header.map((h) => <TableHeadCell style={{ textAlign: 'center' }}>{h.label}</TableHeadCell>)}
+                        {header.map((h) => <TableHeadCell className="text-center">{h.label}</TableHeadCell>)}
                     </TableRow>
                 </TableHead>
                 <TableBody>
@@ -24,11 +24,15 @@ function GenericTable<T extends { id: number }>(
                         <TableRow
                             key={item.id}
                             onDoubleClick={onSelect && (() => onSelect(item))}
-                            className={onSelect ? 'cursor-pointer': 'pointer-events:none'}
+                            className={onSelect ? 'cursor-pointer' : 'pointer-events:none'}
                         >
 
                         {header.map(h => (
-                            <TableDataCell style={{ textAlign: 'center' }}>{h.render(item)}</TableDataCell>
+                            <TableDataCell className="!align-middle !py-3">
+                                <div className="flex flex-col items-center text-center">
+                                    {h.render(item)}
+                                </div>
+                            </TableDataCell>
                         ))}
                         </TableRow>
                     )}
@@ -36,9 +40,9 @@ function GenericTable<T extends { id: number }>(
             </Table>
 
             { loadMore && (
-                <Button onClick = {loadMore} className="w-screen">
-                    <span>Load More</span>
-                </Button>
+                <div className="flex justify-center">
+                    <Button onClick={loadMore}>Load More</Button>
+                </div>
             )}
         </div>
     )

@@ -42,11 +42,16 @@ function TracklistWindow({ album, onClose }: tracklistProps) {
                         <span>X</span>
                     </Button>
                 </WindowHeader>
-                <div className="flex">
+                <div className="flex !p-2">
                     <PixelatedImage id={album.cover} input={160} output={240}/>
-                    {album.title} {album.artists[0].name}
-                    {album.explicit && <Explicit/>}
-                    <DownloadButton type='ALBUM' id={album.id} title={album.title}/>
+                    <div className="flex flex-col justify-center !p-2">
+                        <div className="">
+                            <span className="!font-bold !text-[30px]">{album.title}</span>
+                            <span className="!pl-2">{album.explicit && <Explicit className="!font-bold !size-7 !text-[30px]"/>}</span>
+                        </div>
+                        <span className="!text-xl">{album.artists[0].name}</span>
+                        <span><DownloadButton type='ALBUM' id={album.id} title={album.title}/></span>
+                    </div>
                 </div>
 
                 {status !== 'success' ? (
@@ -55,7 +60,7 @@ function TracklistWindow({ album, onClose }: tracklistProps) {
                     </Table>
                 ) :
                 (
-                    <div className="h-[50svh] overflow-y-auto">
+                    <div className="max-h-[50svh] overflow-y-auto">
                         <GenericTable
                             header={albumTracksHeader}
                             items={tracklist}

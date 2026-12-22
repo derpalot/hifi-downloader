@@ -19,7 +19,7 @@ export function StatusWindow({type, message, onClose}: StatusProp) {
                 <div className="flex flex-col items-center justify-center gap-2 h-full">
                 <WindowContent className="flex items-center">
                     {style.icon}
-                    <p>{message}</p>
+                    <p className="!pl-3">{message}</p>
                 </WindowContent>
                 { style.closeable &&
                     <Button onClick={onClose}>
