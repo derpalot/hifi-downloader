@@ -33,6 +33,7 @@ function embedCover(track: Video, source: string | null): void {
         .addInput(source)
         .addCommand('-map', '0:a')
         .addCommand('-map', '1:v')
+        .addCommand('-c:v', 'copy')
         .addCommand('-disposition:v', 'attached_pic')
 }
 
