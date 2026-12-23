@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import search from '../services/search.js';
-import { type Status } from '../components/status.js';
-import { StatusWindow } from '../windows/status-window.js';
 import ResultWindow from '../windows/result-window.js';
+import { StatusWindow } from '../windows/status-window.js';
+import { type Status } from '../components/status.js';
 import type { SearchDataMap, SearchKind, SearchResults } from '../types/search.js';
 
 type SearchResultsProps = {
@@ -24,7 +24,6 @@ function SearchResult({query, type, onClose}: SearchResultsProps) {
 
             try {
                 const info = await search(query, type, offset);
-
                 setResults(prev => {
                     if (!prev || offset === 0) return info;
                     return { ...info, items: [...prev.items, ...info.items] };
@@ -38,16 +37,14 @@ function SearchResult({query, type, onClose}: SearchResultsProps) {
         load();
     }, [offset]);
 
-
-
     if (!results) {
         return (
             <StatusWindow type={status} message={message} onClose={onClose}/>
         )
     }
 
-    const loadMore = results.items.length < results.total 
-        ? () => setOffset(results.items.length) 
+    const loadMore = results.nextOffset < results.total
+        ? () => setOffset(results.nextOffset)
         : undefined;
 
     return (

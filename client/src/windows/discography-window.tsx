@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Button, Table, Tab, Tabs, TabBody, Window, WindowHeader } from 'react95';
+import { Button, Tab, Tabs, TabBody, Window, WindowHeader } from 'react95';
 import { PixelatedImage } from '../services/utils.js';
 import { config } from '../config.js';
 import TracklistWindow from './tracklist-window.js';
@@ -43,7 +43,7 @@ function DiscographyWindow({ artist, onClose }: tracklistProps) {
     };
 
     return (
-        <dialog open className="absolute max-h-[100svh] top-1/2 left-1/2 z-10 w-3/4 -translate-x-1/2 -translate-y-1/2">
+        <div className="absolute max-h-[100svh] top-1/2 left-1/2 z-10 w-3/4 -translate-x-1/2 -translate-y-1/2">
             <Window className="w-full ">
 
                 <WindowHeader active className="flex items-center justify-between"> 
@@ -97,7 +97,7 @@ function DiscographyWindow({ artist, onClose }: tracklistProps) {
             )}
                 
             </Window>
-        </dialog>
+        </div>
     )
 }
 

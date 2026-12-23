@@ -1,11 +1,12 @@
 TODO 
 - [ ] z-index raise with each new window opened
-- [ ] only one window can be active at any time
 
 WIP
-- [ ] tidy up app.tsx and separate it into components
+- [ ] window manager for components
+- [ ] only one window can be active at any time
 
 DONE
+- [X] tidy up app.tsx and separate it into components
 - [X] styling
 - [X] cursor pointer on albums and artist
 - [X] maybe only display wwhen the audioQuality is lossless and not below

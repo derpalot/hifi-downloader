@@ -11,7 +11,7 @@ export function StatusWindow({type, message, onClose}: StatusProp) {
     const style = statusStyle[type];
 
     return (
-        <dialog open className="absolute top-1/2 left-1/2 z-10 w-1/5 -translate-x-1/2 -translate-y-1/2">
+        <dialog open className="absolute top-1/2 left-1/2 z-10 w-120 -translate-x-1/2 -translate-y-1/2">
             <Window className="h-3/4 w-full flex items-center">
                 <WindowHeader active>
                     <span>{style.title}</span>

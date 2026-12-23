@@ -24,11 +24,11 @@ function GenericTable<T extends { id: number }>(
                         <TableRow
                             key={item.id}
                             onDoubleClick={onSelect && (() => onSelect(item))}
-                            className={onSelect ? 'cursor-pointer' : 'pointer-events:none'}
+                            className={onSelect ? 'cursor-pointer' : ''}
                         >
 
                         {header.map(h => (
-                            <TableDataCell className="!align-middle !py-3">
+                            <TableDataCell key={h.label} className="!align-middle !py-3">
                                 <div className="flex flex-col items-center text-center">
                                     {h.render(item)}
                                 </div>

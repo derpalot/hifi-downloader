@@ -34,7 +34,7 @@ function TracklistWindow({ album, onClose }: tracklistProps) {
     }, []);
 
     return (
-        <dialog open className="absolute top-1/2 left-1/2 z-10 w-3/4 -translate-x-1/2 -translate-y-1/2">
+        <div className="absolute top-1/2 left-1/2 z-10 w-3/4 -translate-x-1/2 -translate-y-1/2">
             <Window className="w-full ">
                 <WindowHeader active className="flex items-center justify-between"> 
                     <span>Tracklist for "{album.title}"</span>
@@ -68,7 +68,7 @@ function TracklistWindow({ album, onClose }: tracklistProps) {
                     </div>
                 )}
             </Window>
-        </dialog>
+        </div>
     )
 }
 

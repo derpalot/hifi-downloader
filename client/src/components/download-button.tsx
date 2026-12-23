@@ -13,14 +13,15 @@ function DownloadButton({ type, id, title}: { type: DownloadType; id: number; ti
     const handleDownload = async () => {
         setStatus('loading');
         setMessage('loading...');
-        const res = await fetch(`/download/${type}/${id}`, { method: 'HEAD' });       
-        if (res.status !== 200) {
-            setStatus('error');
-            setMessage(`${title} is not available.`);
-        } else {
+        try {
+            const res = await fetch(`/download/${type}/${id}`, { method: 'HEAD' });
+            if (!res.ok) throw new Error();
             setStatus('success');
             setMessage(`${title} is added to downloads. It may take a minute to appear.`);
             download(type, id);
+        } catch {
+            setStatus('error');
+            setMessage(`${title} is not available.`);
         }
     };
 
@@ -30,18 +31,14 @@ function DownloadButton({ type, id, title}: { type: DownloadType; id: number; ti
                 <img src={icon} alt="Download Button" className="hover:[filter:saturate(300%)]"/>
             </button>
 
-            { createPortal(
-                <dialog open className="absolute top-1/2 left-1/2 z-10 w-600 -translate-x-1/2 -translate-y-1/2">
-                    {status !== null && 
-                        <StatusWindow
-                            type={status}
-                            message={message}
-                            onClose={() => setStatus(null)}
-                        >
-                        </StatusWindow>
-                    }
-                </dialog>,
-            document.body)}
+            {status !== null && createPortal(
+                <StatusWindow
+                    type={status}
+                    message={message}
+                    onClose={() => setStatus(null)}
+                />,
+                document.body
+            )}
         </div>
     );
 }

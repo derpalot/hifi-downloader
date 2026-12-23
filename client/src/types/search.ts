@@ -4,6 +4,7 @@ import type { Artist, Album, Track } from './api.js';
 
 export type SearchResults<T extends { id : number}> = {
     limit: number;
+    nextOffset: number;
     offset: number;
     total: number;
     header: Header<T>[];
