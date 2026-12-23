@@ -1,8 +1,6 @@
-WIP
-- [ ] window manager for components
-- [ ] only one window can be active at any time
-
 DONE
+- [X] window manager for components
+- [X] only one window can be active at any time
 - [X] make draggable
 - [X] z-index raise with each new window opened
 - [X] tidy up app.tsx and separate it into components

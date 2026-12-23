@@ -16,7 +16,7 @@ export const draggable = {
  
     onPointerMove(e: PointerEvent<HTMLElement>) {
         if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
-        const win = e.currentTarget.parentElement!;
+        const win = e.currentTarget.parentElement!.parentElement!;
         const { m41: x, m42: y } = new DOMMatrix(win.style.transform || 'none');
  
         const bar = e.currentTarget.getBoundingClientRect();

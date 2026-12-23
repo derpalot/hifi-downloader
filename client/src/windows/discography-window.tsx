@@ -4,6 +4,7 @@ import { PixelatedImage } from '../services/utils.js';
 import { config } from '../config.js';
 import TracklistWindow from './tracklist-window.js';
 import GenericTable from '../components/generic-table.js';
+import { useWindow, useWindows } from '../components/window-manager.js';
 import { draggable } from '../services/draggable.js';
 import { artistTracksHeader, artistAlbumsHeader } from '../components/headers.js';
 import { type Status, statusStyle } from '../components/status.js';
@@ -11,16 +12,16 @@ import type { Album, Artist, Discography, Track } from '../types/api.js';
     
 type tracklistProps = {
     artist: Artist;
-    onClose: () => void;
 }
 
-function DiscographyWindow({ artist, onClose }: tracklistProps) {
+function DiscographyWindow({ artist }: tracklistProps) {
     const [status, setStatus] = useState<Status>('loading');
     const [message, setMessage] = useState('loading...');
     const [tab, setTab] = useState( { activeTab: 0 });
     const [tracklist, setTracklist] = useState<Track[]>([]);
     const [albumList, setAlbumList] = useState<Album[]>([]);
-    const [openAlbum, setOpenAlbum] = useState<Album | null>(null);
+    const { open } = useWindows();
+    const { close, zIndex, focus, active} = useWindow();
 
     useEffect(() => {
         async function load() {
@@ -39,17 +40,21 @@ function DiscographyWindow({ artist, onClose }: tracklistProps) {
         load();
     }, []);
 
+    function handleSelect(album: Album) {
+        open(`tracklist-${album.id}`, <TracklistWindow album={album} />);
+    }
+
     const handleChange = (value: number,) => {
         setTab({ activeTab: value });
     };
 
     return (
-        <div className="absolute max-h-[100svh] top-1/2 left-1/2 z-10 w-3/4 -translate-x-1/2 -translate-y-1/2">
+        <div style={{ zIndex }} onPointerDownCapture={focus} className="absolute max-h-[100svh] top-1/2 left-1/2 w-3/4 -translate-x-1/2 -translate-y-1/2">
             <Window className="w-full">
 
-                <WindowHeader {...draggable} active className="flex items-center justify-between"> 
+                <WindowHeader {...draggable} active={active} className="flex items-center justify-between">
                     <span>{artist.name}'s Discography</span>
-                    <Button onClick={onClose}>
+                    <Button onClick={close}>
                         <span>X</span>
                     </Button>
                 </WindowHeader>
@@ -77,7 +82,7 @@ function DiscographyWindow({ artist, onClose }: tracklistProps) {
                                 <GenericTable
                                     header={artistAlbumsHeader}
                                     items={albumList}
-                                    onSelect={(row) => setOpenAlbum(row as Album)}
+                                    onSelect={(row) => handleSelect(row as Album)}
                                 />
                             )}
 
@@ -92,11 +97,6 @@ function DiscographyWindow({ artist, onClose }: tracklistProps) {
                         </TabBody>
                     </div>
                 )}
-
-            {openAlbum && (
-                <TracklistWindow album={openAlbum} onClose={() => setOpenAlbum(null)} />
-            )}
-                
             </Window>
         </div>
     )

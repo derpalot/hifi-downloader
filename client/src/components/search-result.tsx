@@ -8,10 +8,9 @@ import type { SearchDataMap, SearchKind, SearchResults } from '../types/search.j
 type SearchResultsProps = {
     query: string;
     type: SearchKind;
-    onClose: () => void;
 }
 
-function SearchResult({query, type, onClose}: SearchResultsProps) {
+function SearchResult({query, type}: SearchResultsProps) {
     const [results, setResults] = useState<SearchResults<SearchDataMap[SearchKind]>>();
     const [status, setStatus] = useState<Status>('loading'); 
     const [message, setMessage] = useState('loading...'); 
@@ -39,7 +38,7 @@ function SearchResult({query, type, onClose}: SearchResultsProps) {
 
     if (!results) {
         return (
-            <StatusWindow type={status} message={message} onClose={onClose}/>
+            <StatusWindow type={status} message={message}/>
         )
     }
 
@@ -52,7 +51,6 @@ function SearchResult({query, type, onClose}: SearchResultsProps) {
             type={type}
             results={results}
             query={query}
-            onClose={onClose}
             loadMore={loadMore}
         />
     );

@@ -4,6 +4,7 @@ import { PixelatedImage } from '../services/utils.js';
 import DownloadButton from '../components/download-button.js';
 import Explicit from '../components/explicit-badge.js';
 import GenericTable from '../components/generic-table.js';
+import { useWindow } from '../components/window-manager.js';
 import { draggable } from '../services/draggable.js';
 import { albumTracksHeader } from '../components/headers.js';
 import { type Status, statusStyle } from '../components/status.js';
@@ -12,13 +13,13 @@ import type { Album, Track } from '../types/api.js';
     
 type tracklistProps = {
     album: Album;
-    onClose: () => void;
 }
 
-function TracklistWindow({ album, onClose }: tracklistProps) {
+function TracklistWindow({ album }: tracklistProps) {
     const [status, setStatus] = useState<Status>('loading');
     const [message, setMessage] = useState('loading...');
     const [tracklist, setTracklist] = useState<Track[]>([]);
+    const { close, zIndex, active, focus } = useWindow();
 
     useEffect(() => {
         async function load() {
@@ -35,11 +36,11 @@ function TracklistWindow({ album, onClose }: tracklistProps) {
     }, []);
 
     return (
-        <div className="absolute top-1/2 left-1/2 z-10 w-3/4 -translate-x-1/2 -translate-y-1/2">
+        <div style={{ zIndex }} onPointerDownCapture={focus} className="absolute top-1/2 left-1/2 w-4/5 -translate-x-1/2 -translate-y-1/2">
             <Window className="w-full ">
-                <WindowHeader {...draggable} active className="flex items-center justify-between"> 
+                <WindowHeader {...draggable} active={active} className="flex items-center justify-between">
                     <span>Tracklist for "{album.title}"</span>
-                    <Button onClick={onClose}>
+                    <Button onClick={close}>
                         <span>X</span>
                     </Button>
                 </WindowHeader>
@@ -56,9 +57,9 @@ function TracklistWindow({ album, onClose }: tracklistProps) {
                 </div>
 
                 {status !== 'success' ? (
-                    <Table>
-                        {statusStyle[status].icon} {message}
-                    </Table>
+                    <div className="flex h-[10svh] w-full items-center justify-center text-center">
+                        <span>{statusStyle[status].icon} {message}</span>
+                    </div>
                 ) :
                 (
                     <div className="max-h-[50svh] overflow-y-auto">

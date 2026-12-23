@@ -4,6 +4,7 @@ import original from 'react95/dist/themes/original';
 import ms_sans_serif from 'react95/dist/fonts/ms_sans_serif.woff2';
 import ms_sans_serif_bold from 'react95/dist/fonts/ms_sans_serif_bold.woff2';
 import Downloader from './windows/downloader-window.js';
+import { WindowManager } from './components/window-manager.js';
 
 
 const GlobalStyles = createGlobalStyle`
@@ -31,9 +32,11 @@ function App() {
     return (
         <div className="flex h-screen justify-center items-center">
             <GlobalStyles/>
-            <ThemeProvider theme={original}>
-                <Downloader/>
-            </ThemeProvider>
+                <ThemeProvider theme={original}>
+                    <WindowManager>
+                        <Downloader/>
+                    </WindowManager>
+                </ThemeProvider>
         </div>
     )
 }
