@@ -4,6 +4,7 @@ import { PixelatedImage } from '../services/utils.js';
 import { config } from '../config.js';
 import TracklistWindow from './tracklist-window.js';
 import GenericTable from '../components/generic-table.js';
+import { draggable } from '../services/draggable.js';
 import { artistTracksHeader, artistAlbumsHeader } from '../components/headers.js';
 import { type Status, statusStyle } from '../components/status.js';
 import type { Album, Artist, Discography, Track } from '../types/api.js';
@@ -44,9 +45,9 @@ function DiscographyWindow({ artist, onClose }: tracklistProps) {
 
     return (
         <div className="absolute max-h-[100svh] top-1/2 left-1/2 z-10 w-3/4 -translate-x-1/2 -translate-y-1/2">
-            <Window className="w-full ">
+            <Window className="w-full">
 
-                <WindowHeader active className="flex items-center justify-between"> 
+                <WindowHeader {...draggable} active className="flex items-center justify-between"> 
                     <span>{artist.name}'s Discography</span>
                     <Button onClick={onClose}>
                         <span>X</span>

@@ -3,6 +3,7 @@ import { Button, Window, WindowHeader } from 'react95';
 import GenericTable from '../components/generic-table.js';
 import TracklistWindow from '../windows/tracklist-window.js';
 import DiscographyWindow from '../windows/discography-window.js';
+import { draggable } from '../services/draggable.js';
 import type { Album, Artist } from '../types/api.js';
 import type { SearchResults, SearchDataMap, SearchKind } from '../types/search.js';
 
@@ -26,7 +27,7 @@ function ResultWindow({type, results, query, onClose, loadMore }: ResultWindowPr
     return (
         <div className="absolute max-h-[90svh] top-1/2 left-1/2 z-10 w-3/4 -translate-x-1/2 -translate-y-1/2">
                 <Window className="w-full ">
-                    <WindowHeader active className="flex items-center justify-between"> 
+                    <WindowHeader {...draggable} active className="flex items-center justify-between"> 
                         <span>Search results for "{query}"</span>
                         <Button onClick={onClose}>
                             <span>X</span>

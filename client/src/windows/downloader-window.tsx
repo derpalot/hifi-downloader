@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Button, TextInput, Select, Window, WindowHeader } from 'react95';
 import SearchResult from '../components/search-result.js';
+import { draggable } from '../services/draggable.js';
 import { type SearchKind, searchRegistry } from '../types/search.js';
 
 function DownloaderWindow() {
@@ -17,7 +18,7 @@ function DownloaderWindow() {
     return (
         <Window className="!flex !flex-col w-16/17 h-[95vh]">
 
-            <WindowHeader active>
+            <WindowHeader {...draggable} active>
             <span>tidal-downloader.exe</span>
             </WindowHeader>
 
