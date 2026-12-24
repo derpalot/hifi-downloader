@@ -37,6 +37,7 @@ export const search = async <K extends SearchKind>(
     return {    header: searchRegistry[type].headers,
                 items:  lossless,
                 limit:  body.limit,
+                nextOffset: body.offset + body.limit,
                 offset: body.offset,
                 total:  body.totalNumberOfItems
     };

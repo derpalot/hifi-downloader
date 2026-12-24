@@ -1,13 +1,13 @@
 import config from '../config.js';
+import { setTimeout } from 'node:timers/promises';
 import type * as Tidal from '../types/api.js';
 import type * as Music from '../types/music.js';
 
-// ----- Helper -----
-
-async function tidalFetch<T>(path: string): Promise<T> {
+async function request(path: string, method = 'GET'): Promise<Response> {
     let response: Response; 
     try {
         response = await fetch(`${config.tidalAPI}${path}`, {
+            method,
             signal: AbortSignal.timeout(config.timeout)
         });
     } catch (err) {
@@ -18,7 +18,28 @@ async function tidalFetch<T>(path: string): Promise<T> {
         throw new Error(`Tidal type error: ${response.status} ${response.statusText}`);
     }
     
-    return response.json();
+    return response;
+}
+
+async function tidalFetch<T>(path: string, signal?: AbortSignal): Promise<T> {
+    let response = await request(path);
+    if (response.status !== 202) return response.json();
+
+    const { statusUrl, cancelUrl } = await response.json();
+    const deadline = Date.now() + config.queue_timeout;
+
+    try {
+        while (response.status === 202) {
+            if (Date.now() >= deadline) throw new Error('Timed out waiting for a playback slot');
+            const seconds = Number(response.headers.get('Retry-After')) || 1;
+            await setTimeout(seconds * 1000, undefined, { signal });
+            response = await request(statusUrl);
+        }
+        return await response.json();
+    } catch (err) {
+        await request(cancelUrl, 'DELETE').catch(() => {});
+        throw err;
+    }
 }
 
 // ----- Getters -----

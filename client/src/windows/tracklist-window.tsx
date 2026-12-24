@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Button, Table, Window, WindowHeader } from 'react95';
+import { Button, Window, WindowHeader } from 'react95';
 import { PixelatedImage } from '../services/utils.js';
 import DownloadButton from '../components/download-button.js';
 import Explicit from '../components/explicit-badge.js';

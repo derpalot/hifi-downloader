@@ -22,9 +22,9 @@ export async function handleDownload(
     res.once('close', () => { if (!res.writableFinished) ac.abort(); });
 
     try {
-        if (ac.signal.aborted) return;
-        
         const info = await fetchInfo(type, id);
+
+        if (ac.signal.aborted) return;
 
         res.writeHead(200, {
             'Content-Type': 'application/zip',
@@ -42,11 +42,11 @@ export async function handleDownload(
         };
 
         const assembled = (async () => {
-            if (type === 'ALBUM') {
-                await assembleAlbum(id, tmp, onFile);
-            } else if (type === 'TRACK') {
-                const date = 'album' in info ? (await fetchAlbum(info.album.id)).releaseDate : info.releaseDate;
-                await assembleTrack(id, tmp, date, onFile);
+            if ('album' in info) {
+                const { releaseDate } = await fetchAlbum(info.album.id);
+                await assembleTrack(id, tmp, releaseDate, onFile);
+            } else {
+                await assembleAlbum(info, tmp, onFile);
             }
             zip.end();
         })().catch(err => { ac.abort(); throw err; });

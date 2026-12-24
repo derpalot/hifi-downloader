@@ -1,14 +1,13 @@
 import path from 'path';
 import assembleTrack from './assemble-track.js';
-import { fetchAlbum } from './tidal-api.js';
 import type { ZipEntry } from '../types/download.js';
+import type { Album } from '../types/music.js';
 
 async function assembleAlbum(
-    id: number,
+    album: Album,
     dir: string,
     onFile: (file:ZipEntry) => void
 ): Promise<void> {
-    const album = await fetchAlbum(id);
     for (const { item: track } of album.items) {
         let zipPath = `${album.title}/`;
         try {
