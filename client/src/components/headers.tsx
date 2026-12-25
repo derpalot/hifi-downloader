@@ -36,7 +36,7 @@ export const artistAlbumsHeader: Header<Album>[] = [
 export const trackHeaders: Header<Track>[] = [
     { label: 'Artwork',     render: a => <PixelatedImage id={a.album.cover} input={160} output={120}/>},
     title,
-    { label: 'Artists',     render: a => a.artist.name},
+    { label: 'Artists',     render: a => getTrackArtists(a.artists)},
     { label: 'Duration',    render: a => formatDuration(a.duration)},
     { label: 'Download',    render: a => <DownloadButton type='TRACK' id={a.id} title={a.title}/>},
 ]

@@ -1,5 +1,5 @@
 import downloadTrack from './track-downloader.js';
-import addMetaData from './ffmpeg-metadata.js';
+import addMetaData from './metadata.js';
 import type { ZipEntry } from '../types/download.js';
 
 async function assembleTrack(

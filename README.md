@@ -1,49 +1,65 @@
-Hifi Downloader 95
-A FLAC downloader from Tidal with window95 aesthetics.
+#Hifi Downloader 95
+
+A self-hosted Windows 95-styled app for downloading FLAC files from Tidal.
+
+![alt text](public/album-screen.png "Album Screen")
+//Demo:[insert link here]
 
 ## Features
-- Seach, plus artist and album lookup
-- Track and album downloads, streamed as a ZIP
-- Lyrics included with download if available
+- Search, plus artist and album lookup
+- Track and album downloads
+- Lyrics included in downloads
 
 ## Tech Stack
-Frontend: React, styled with Tailwind CSS.
-Backend: Node.js and TypeScript.
-
-Node.js     - Runtime
-Typescript  - Language
-Tailwind    - CSS
-Integrations and libraries: the Tidal API, and yazl for streaming ZIPs.
+- **Frontend**: React, styled with Tailwind CSS and [React95](https://github.com/React95/React95)
+- **Backend**: Node.js and TypeScript
 
 ## Prerequisits
-- Tidal Premium Subscription
-- Hifi-API (https://github.com/binimum/hifi-api)
-- FFMpeg (v n9.1)
-- Node.js (v26.15.1)
+- Tidal Premium subscription
+- [hifi-api](https://github.com/binimum/hifi-api)
+- Node.js (v26)
 
 Clone the repository
-git clone https://github.com
+
+#### Step 1. Clone the repository
+
+```bash
+git clone https://github.com/derpalot/hifi-downloader.git
+```
+
+```bash
 cd hifi-downloader
+```
 
-install npm dependencies
-npm install
+#### Step 2. Setup [hifi-api](https://github.com/binimum/hifi-api) 
 
-3. Setup Hifi-API with your tidal account
+- To be able to download FLAC files you will need a premium tidal account
 
-4. Copy the environment variables to .env and change the values to fit with hifi-api
+#### Step 3. Configure the corresponding HIFI_API_URL address in server/.env
 
-5. Start the Hifi API
+```
+HIFI_API_URL = {insert address here}
+```
 
-6. Run the server
+#### Step 4. Install dependencies and build application
 
-open in your browser
-https://localhost:5173 or whatever it says it says
+```bash
+npm run build:all
+```
+
+#### Step 5. Start the application
+
+```bash
+npm start
+```
+
+6. Open the application via browser from the address given from npm
 
 ## API
 | Method | Route | Description |
 |---|---|---|
 | GET | `/` | Status check |
-| GET | `/search?q=&type=&limit=&offset=` | Search {type='ARTIST'|'ALBUM'|'TRACK'} |
+| GET | `/search?q=&type=&limit=&offset=` | Search |
 | GET | `/artist/:id` | Artist details |
 | GET | `/album/:id` | Album details |
 | HEAD | `/download/:type/:id` | Check a download is available |
