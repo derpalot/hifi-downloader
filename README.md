@@ -4,7 +4,7 @@ A self-hosted Windows 95-styled app for downloading FLAC files from Tidal.
 
 ![Album screen](public/album-screen.png)
 
-[Interface demo](https://hifi-95-demo.vercel.app/) (free tidal account, no Tidal downloads available)
+[Interface demo](https://hifi-95-demo.vercel.app/) (free tidal account, no downloads available)
 
 ## Disclaimer
 Before you use this: This is an unofficial project, not affiliated with or endorsed by Tidal. Downloading tracks with it may breach Tidal's terms and copyright law, and could get your account suspended. A Premium subscription does not give you permission to keep or share copies.
