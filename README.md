@@ -31,15 +31,15 @@ cd hifi-downloader
 
 - Follow the hifi-api README to set it up with your Tidal Premium account, then start it and note its address.
 
-Note: To be able to download FLAC files you will need a Tidal Premium account.
+#### Step 3. Configure the server
 
-#### Step 3. Configure the corresponding hifi-api address in server/.env
-
-```
-HIFI_API_URL=http://localhost:8000
+```bash
+cp server/.env.example server/.env
 ```
 
-#### Step 4. Install dependencies and build application
+Set `HIFI_API_URL` to your hifi-api address, e.g. `http://localhost:8000`.
+
+#### Step 4. Install dependencies and build application from the root directory
 
 ```bash
 npm run build:all
@@ -66,4 +66,4 @@ npm start
 | GET | `/download/:type/:id` | Download the ZIP (`TRACK` or `ALBUM`) with lyrics if applicable |
 
 ## Disclaimer
-For educational purposes. Not affiliated with Tidal. Downloading content may breach Tidal's terms and copyright law.
+Not affiliated with Tidal. Downloading from Tidal may breach its terms and copyright law, and could get your account suspended. Use at your own risk.
