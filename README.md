@@ -53,6 +53,8 @@ npm start
 
 #### Step 6. In your browser, open the application at the address provided by npm
 
+![Homepage](public/homepage.png)
+
 ## API
 | Method | Route | Description |
 |---|---|---|
