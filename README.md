@@ -31,7 +31,7 @@ cd hifi-downloader
 
 - Follow the hifi-api README to set it up with your Tidal Premium account, then start it and note its address.
 
-- Note: To be able to download FLAC files you will need a Tidal Premium account.
+Note: To be able to download FLAC files you will need a Tidal Premium account.
 
 #### Step 3. Configure the corresponding hifi-api address in server/.env
 
