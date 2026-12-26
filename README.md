@@ -1,9 +1,10 @@
-#Hifi Downloader 95
+# Hifi Downloader 95
 
 A self-hosted Windows 95-styled app for downloading FLAC files from Tidal.
 
-![alt text](public/album-screen.png "Album Screen")
-//Demo:[insert link here]
+![Album screen](public/album-screen.png)
+
+Demo (interface preview only, downloads disabled): [link]
 
 ## Features
 - Search, plus artist and album lookup
@@ -14,31 +15,28 @@ A self-hosted Windows 95-styled app for downloading FLAC files from Tidal.
 - **Frontend**: React, styled with Tailwind CSS and [React95](https://github.com/React95/React95)
 - **Backend**: Node.js and TypeScript
 
-## Prerequisits
+## Prerequisites
 - Tidal Premium subscription
 - [hifi-api](https://github.com/binimum/hifi-api)
 - Node.js (v26)
-
-Clone the repository
 
 #### Step 1. Clone the repository
 
 ```bash
 git clone https://github.com/derpalot/hifi-downloader.git
-```
-
-```bash
 cd hifi-downloader
 ```
 
-#### Step 2. Setup [hifi-api](https://github.com/binimum/hifi-api) 
+#### Step 2. Set up [hifi-api](https://github.com/binimum/hifi-api) 
 
-- To be able to download FLAC files you will need a premium tidal account
+- Follow the hifi-api README to set it up with your Tidal Premium account, then start it and note its address.
 
-#### Step 3. Configure the corresponding HIFI_API_URL address in server/.env
+- Note: To be able to download FLAC files you will need a Tidal Premium account.
+
+#### Step 3. Configure the corresponding hifi-api address in server/.env
 
 ```
-HIFI_API_URL = {insert address here}
+HIFI_API_URL=http://localhost:8000
 ```
 
 #### Step 4. Install dependencies and build application
@@ -53,7 +51,7 @@ npm run build:all
 npm start
 ```
 
-6. Open the application via browser from the address given from npm
+#### Step 6. In your browser, open the application at the address provided by npm
 
 ## API
 | Method | Route | Description |
